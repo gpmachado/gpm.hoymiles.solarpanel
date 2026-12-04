@@ -88,5 +88,8 @@
   },
   "1.1.31": {
     "en": "Daily Energy now resets at local midnight. Homey reports UTC to apps, so the app works out the time zone from your location."
+  },
+  "1.1.32": {
+    "en": "Updated the Hoymiles communication library to 0.7.4. Encrypted DTUs (DTU-Pro-S, DTU WLite-S) reject requests when their clock is more than ~30 seconds off Homey's, which showed up as \"no data\" until a restart: the app now measures the DTU's clock offset and corrects for it, both during pairing and while running."
   }
 }
