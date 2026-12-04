@@ -1,3 +1,7 @@
+v1.1.32
+
+Updated the Hoymiles communication library to 0.7.4 (pinned, so every install gets the same tested version). Encrypted DTUs (DTU-Pro-S, DTU WLite-S) reject requests when their own clock is more than ~30 seconds off Homey's, which showed up as "no data" until a restart. The app now measures the DTU's clock offset and corrects for it, both during pairing and while running.
+
 v1.1.30
 
 Fixed Homey Energy counting extra solar generation in the morning (sometimes several kWh before sunrise): some DTUs report a lower Lifetime Energy for a while at dusk, which the app accepted, so the real total coming back the next morning was counted as new production. Lifetime Energy now never drops while the panels aren't producing (dusk, night, dark weather, shade); a genuine reset, e.g. a replaced DTU, is still accepted once they produce again. It also keeps its last value across app restarts.

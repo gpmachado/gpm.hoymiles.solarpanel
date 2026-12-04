@@ -72,6 +72,7 @@ class HoymilesDevice(Device):
     _pending_lower_wh: float | None = None  # unconfirmed lower reading, awaiting a second poll to agree
     _ignored_drop_wh: float | None = None   # last lower reading ignored while not producing (log once)
     _dtu_rebuilds: int = 0
+    _dtu_time_offset: int = 0         # DTU clock minus Homey clock (s), for encrypted requests
     _sun_cache: tuple | None = None   # (cache_date, sunrise_utc, sunset_utc)
     _was_producing: bool | None = None  # None = first poll, state not yet known
     _low_polls: int = 0                 # consecutive polls at or below _PRODUCTION_STOP_W
@@ -84,7 +85,7 @@ class HoymilesDevice(Device):
     _daily_stale: bool = False        # after a midnight reset: DTU still reports yesterday's daily
     _tz_missing_logged: bool = False
     _tz_source: str | None = None     # how the local date was last worked out (logged on change)
-    _last_heartbeat_at: float = 0.0   # monotonic time of the last routine log line
+    _last_heartbeat_at: float = float("-inf")  # monotonic time of the last routine log line (-inf: first one always logs, even right after boot)
     _first_error_reason: str | None = None  # captured at the start of the current outage
     _last_pv_count: int = 0           # panels in the last good poll — used by restore_capabilities
 
@@ -129,7 +130,7 @@ class HoymilesDevice(Device):
             self.log(f"Initial poll failed (will retry via poll loop): {type(e).__name__}: {e}")
         finally:
             debug.scope.reset(token)
-        self._start_polling()
+        self._start_polling(poll_now=False)  # on_init just polled
         await self._sync_detail_caps("showPvDetail", self._pv_detail_caps())
         await self._sync_detail_caps("showAcDetail", self._ac_detail_caps())
         await self._sync_power_ratio_cap()
@@ -384,8 +385,25 @@ class HoymilesDevice(Device):
                 is_encrypted = False
                 kwargs.pop("is_encrypted", None)
                 kwargs.pop("enc_rand", None)
+        if is_encrypted:
+            kwargs["dtu_time_offset"] = self._dtu_time_offset
 
         return ip, is_encrypted, kwargs
+
+    def _note_dtu_clock(self, app_info) -> None:
+        """Encrypted DTUs reject requests whose timestamp is more than ~30 s off
+        their own clock, which drifts when the DTU has no internet (hoymiles-wifi
+        0.7.0, PR #111). app_info is never encrypted, so measure the offset there."""
+        dtu_ts = int(getattr(app_info, "timestamp", 0) or 0)
+        if dtu_ts <= 0:
+            return
+        offset = dtu_ts - round(time.time())
+        if abs(offset - self._dtu_time_offset) >= 5:
+            if abs(offset) > 30 or abs(self._dtu_time_offset) > 30:
+                self.log(f"DTU clock offset {offset:+d}s — used for encrypted requests")
+            self._dtu_time_offset = offset
+        if self._dtu is not None and self._dtu.is_encrypted:
+            self._dtu.dtu_time_offset = self._dtu_time_offset
 
     async def _build_dtu(self) -> None:
         try:
@@ -410,6 +428,7 @@ class HoymilesDevice(Device):
             if not app_info:
                 self.log(f"DTU probe ({reason}): no app_info")
                 return
+            self._note_dtu_clock(app_info)
 
             dtu_info = app_info.dtu_info
             sw = ""
@@ -459,6 +478,7 @@ class HoymilesDevice(Device):
             if not app_info or not app_info.dtu_info:
                 self.log(f"enc_rand refresh ({reason}, {label}): no app_info")
                 continue
+            self._note_dtu_clock(app_info)
 
             di = app_info.dtu_info
             updates = {
@@ -508,6 +528,7 @@ class HoymilesDevice(Device):
         try:
             app_info = await self._dtu.async_app_information_data()
             if app_info:
+                self._note_dtu_clock(app_info)
                 pv_num = int(app_info.pv_number or 0)
                 # Only raise: pairing may have stored more panels than pv_number
                 # (it uses max(pv_number, live PV count)); lowering would freeze tiles.
@@ -537,7 +558,7 @@ class HoymilesDevice(Device):
 
     # ── Polling ───────────────────────────────────────────────────────────────
 
-    def _start_polling(self, polling_interval: int | None = None) -> None:
+    def _start_polling(self, polling_interval: int | None = None, poll_now: bool = True) -> None:
         """polling_interval, when given, is used as-is (the fresh value from
         on_settings' new_settings — self.get_setting() can still return the
         *previous* value at the moment on_settings fires, since Homey calls
@@ -550,18 +571,20 @@ class HoymilesDevice(Device):
         self._stop_polling()
         raw_interval = polling_interval if polling_interval is not None else self.get_setting("polling_interval")
         interval = max(35, int(raw_interval or 60))
-        self._poll_task = asyncio.ensure_future(self._poll_loop(interval))
+        self._poll_task = asyncio.ensure_future(self._poll_loop(interval, poll_now))
 
     def _stop_polling(self) -> None:
         if self._poll_task and not self._poll_task.done():
             self._poll_task.cancel()
         self._poll_task = None
 
-    async def _poll_loop(self, interval: int) -> None:
+    async def _poll_loop(self, interval: int, poll_now: bool = True) -> None:
         # Tag everything this task logs (incl. hoymiles_wifi) with this device, so
         # per-device "Debug logging" shows only this DTU — see lib/debug.py.
         debug.scope.set(self.get_id())
         self.log(f"Polling started — every {interval}s")
+        if not poll_now:
+            await asyncio.sleep(interval)
         while True:
             # Before the backoff check: night backoff would delay it by up to 30 min.
             try:

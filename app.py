@@ -30,12 +30,20 @@ def _app_version() -> str:
         return "unknown"
 
 
+def _lib_version() -> str:
+    try:
+        from importlib.metadata import version
+        return version("hoymiles-wifi")
+    except Exception:
+        return "unknown"
+
+
 class HoymilesApp(App):
 
     async def on_init(self) -> None:
         await super().on_init()
         debug.install(force=DEBUG_LOG)
-        self.log(f"gpm.hoymiles.solarpanel v{_app_version()} started"
+        self.log(f"gpm.hoymiles.solarpanel v{_app_version()} started — hoymiles-wifi {_lib_version()}"
                  f"{' — DEBUG_LOG on' if DEBUG_LOG else ''}")
         self._register_flow_conditions()
 

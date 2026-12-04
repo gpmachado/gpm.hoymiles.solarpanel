@@ -4,6 +4,7 @@ import asyncio
 import json
 import logging
 import socket
+import time
 
 from homey.driver import Driver
 from hoymiles_wifi.dtu import DTU
@@ -279,8 +280,11 @@ class HoymilesDriver(Driver):
                 if di.dfs and _is_encrypted(di.dfs):
                     is_encrypted = True
                     enc_rand = di.enc_rand.hex() if di.enc_rand else ""
+                    # Encrypted requests must carry the DTU's own clock (±30 s).
+                    dtu_ts = int(app_info.timestamp or 0)
                     dtu = DTU(ip, timeout=10, is_encrypted=True,
-                              enc_rand=bytes.fromhex(enc_rand))
+                              enc_rand=bytes.fromhex(enc_rand),
+                              dtu_time_offset=dtu_ts - round(time.time()) if dtu_ts > 0 else 0)
                     await asyncio.sleep(2)
 
             # 2. real_data — detect three_phase and panel count

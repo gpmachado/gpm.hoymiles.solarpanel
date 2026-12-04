@@ -553,3 +553,19 @@ assert lt.vals["meter_power"] == 8904.8
 asyncio.run(lt._update_lifetime(1201, 310.0))
 assert lt.vals["meter_power"] == 1.201, lt.vals
 print("lifetime guard checks OK")
+
+
+# Encrypted DTU with a drifted clock (hoymiles-wifi 0.7 PR #111): the offset
+# measured from app_info goes into the live DTU and into every rebuild.
+import time as _time  # noqa: E402
+
+ck = R({"ip": "1.2.3.4", "is_encrypted": True, "enc_rand": "00" * 16}, [])
+ck._dtu = types.SimpleNamespace(is_encrypted=True, dtu_time_offset=0)
+ck._note_dtu_clock(types.SimpleNamespace(timestamp=round(_time.time()) - 120))
+assert abs(ck._dtu.dtu_time_offset + 120) <= 1, ck._dtu.dtu_time_offset
+assert abs(ck._dtu_config()[2]["dtu_time_offset"] + 120) <= 1
+plain = R({"ip": "1.2.3.4"}, [])
+plain._dtu = types.SimpleNamespace(is_encrypted=False, dtu_time_offset=0)
+plain._note_dtu_clock(types.SimpleNamespace(timestamp=round(_time.time()) - 120))
+assert plain._dtu.dtu_time_offset == 0 and "dtu_time_offset" not in plain._dtu_config()[2]
+print("dtu clock offset checks OK")
