@@ -569,3 +569,66 @@ plain._dtu = types.SimpleNamespace(is_encrypted=False, dtu_time_offset=0)
 plain._note_dtu_clock(types.SimpleNamespace(timestamp=round(_time.time()) - 120))
 assert plain._dtu.dtu_time_offset == 0 and "dtu_time_offset" not in plain._dtu_config()[2]
 print("dtu clock offset checks OK")
+
+
+# Per-panel hold (16-panel NL report, 12-05): each morning poll had a few panels
+# zeroed, so the summed Lifetime dropped 1-5 MWh and Daily Energy jumped around.
+def pvs(*rows):
+    return [types.SimpleNamespace(serial_number=1000 + i // 4, port_number=i % 4 + 1,
+                                  energy_total=t, energy_daily=d, power=w)
+            for i, (t, d, w) in enumerate(rows)]
+
+
+ph = R({}, [])
+ph.logs = []
+ph.log = ph.logs.append
+tot, day, held = ph._hold_panels(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)))
+assert held == set() and sum(tot) == 3_750_000 and sum(day) == 240
+tot, day, held = ph._hold_panels(pvs((1_250_005, 85, 300), (0, 0, 0), (1_200_004, 74, 290)))
+assert held == {2} and sum(tot) == 3_750_009 and sum(day) == 249, (held, tot, day)
+assert "panels [2] of 3 reported a lower Lifetime" in ph.logs[-1], ph.logs
+tot, day, held = ph._hold_panels(pvs((1_250_010, 90, 300), (1_300_020, 95, 310), (1_200_008, 78, 290)))
+assert held == set() and sum(day) == 263
+# Replaced microinverter on panel 3: held for 9 polls, accepted on the 10th.
+for n in range(1, dev._PANEL_RESET_POLLS + 1):
+    tot, day, held = ph._hold_panels(pvs((1_250_010, 90, 300), (1_300_020, 95, 310), (500 + n, 5, 280)))
+    assert (held == {3}) == (n < dev._PANEL_RESET_POLLS), (n, held)
+assert tot[2] == 500 + dev._PANEL_RESET_POLLS and "new baseline" in ph.logs[-1], ph.logs
+print("panel hold checks OK")
+
+
+# "A panel stopped producing": 30 min below 5 W while the others produce; fires once.
+class IdleDev(TrigDev):
+    def __init__(self):
+        super().__init__()
+        self.tokens = []
+
+    async def _trigger(self, card, tokens):
+        self.fired.append(card)
+        self.tokens.append(tokens)
+
+
+clock = [0.0]
+_real_time = dev.time
+dev.time = types.SimpleNamespace(monotonic=lambda: clock[0], time=_real_time.time)
+try:
+    idl = IdleDev()
+    sunny = lambda w2: pvs((1, 0, 3000), (1, 0, w2), (1, 0, 2900))  # noqa: E731
+    for minute in range(0, 31, 5):                     # panel 2 dead in full sun
+        clock[0] = minute * 60
+        asyncio.run(idl._check_idle_panels(sunny(0), set()))
+    assert idl.fired == ["panel_not_producing"] and idl.tokens == [{"panel": 2}], idl.fired
+    clock[0] = 60 * 60
+    asyncio.run(idl._check_idle_panels(sunny(0), set()))
+    assert len(idl.fired) == 1                          # once per episode
+    asyncio.run(idl._check_idle_panels(sunny(400), set()))   # back: re-armed
+    for minute in range(61, 120, 5):                   # dusk: everyone low, never fires
+        clock[0] = minute * 60
+        asyncio.run(idl._check_idle_panels(pvs((1, 0, 100), (1, 0, 0), (1, 0, 150)), set()))
+    for minute in range(120, 160, 5):                  # held (bad reading) polls don't count
+        clock[0] = minute * 60
+        asyncio.run(idl._check_idle_panels(sunny(0), {2}))
+    assert len(idl.fired) == 1, idl.fired
+finally:
+    dev.time = _real_time
+print("idle panel checks OK")

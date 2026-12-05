@@ -49,6 +49,15 @@ _PRODUCTION_START_W = 25.0
 _PRODUCTION_STOP_POLLS = 3
 _DEBUG_SETTING_MAX_S = 60 * 60   # "Debug logging" setting switches itself off after this
 
+# A panel whose Lifetime reads lower than before is held at its last good values;
+# a lower Lifetime on this many polls in a row (replaced microinverter) is accepted.
+_PANEL_RESET_POLLS = 10
+# "A panel stopped producing": below _ALIVE_W for _IDLE_S while the other panels
+# (median) produce at least _PEER_W — so clouds, dawn and dusk never count.
+_PANEL_ALIVE_W = 5.0
+_PANEL_PEER_W = 20.0
+_PANEL_IDLE_S = 30 * 60
+
 RESTORE_BUTTON_CAP = "button.restore_capabilities"
 POWER_RATIO_CAP = "measure_power_ratio"
 
@@ -88,6 +97,10 @@ class HoymilesDevice(Device):
     _last_heartbeat_at: float = float("-inf")  # monotonic time of the last routine log line (-inf: first one always logs, even right after boot)
     _first_error_reason: str | None = None  # captured at the start of the current outage
     _last_pv_count: int = 0           # panels in the last good poll — used by restore_capabilities
+    _panel_held: dict | None = None   # (serial, port) -> [lifetime Wh, daily Wh, lower polls in a row]
+    _panel_held_logged_at: float = float("-inf")
+    _panel_idle_since: dict | None = None  # panel number -> monotonic time it went idle among producing peers
+    _panel_idle_alerted: set | None = None  # panels already reported as not producing
 
     def _heartbeat_due(self) -> bool:
         """Throttle routine (non-transition) log lines to _HEARTBEAT_INTERVAL_S apart."""
@@ -715,6 +728,70 @@ class HoymilesDevice(Device):
             )
             self._pending_lower_wh = total_wh
 
+    def _hold_panels(self, pv_list) -> tuple[list[float], list[float], set[int]]:
+        """Per-panel Lifetime and Daily (Wh), plus the numbers of the panels held.
+
+        Some DTUs with many panels return a few of them zeroed in a poll — other
+        ones every time, mostly in low light (16-panel NL report: the summed
+        Lifetime 1-5 MWh low on most morning polls, Daily Energy jumping). A
+        panel's Lifetime never goes down, so a lower one marks that panel's whole
+        reading as bad: use its last good values instead. A lower Lifetime on
+        _PANEL_RESET_POLLS polls in a row (replaced microinverter) is accepted."""
+        if self._panel_held is None:
+            self._panel_held = {}
+        totals, dailies, held = [], [], set()
+        for idx, pv in enumerate(pv_list, start=1):
+            sn, port = int(pv.serial_number or 0), int(pv.port_number or 0)
+            key = (sn, port) if sn else ("panel", idx)
+            total, daily = float(pv.energy_total or 0), float(pv.energy_daily or 0)
+            last = self._panel_held.get(key)
+            if last is None or total >= last[0] - 10:
+                self._panel_held[key] = [total, daily, 0]
+            elif total > 0 and last[2] + 1 >= _PANEL_RESET_POLLS:
+                self.log(f"Panel {idx}: Lifetime {last[0]:.0f}Wh -> {total:.0f}Wh on "
+                         f"{last[2] + 1} polls in a row — accepting as its new baseline")
+                self._panel_held[key] = [total, daily, 0]
+            else:
+                last[2] += 1
+                total, daily = last[0], last[1]
+                held.add(idx)
+            totals.append(total)
+            dailies.append(daily)
+        if held:
+            now = time.monotonic()
+            if self._debug_on or now - self._panel_held_logged_at >= _HEARTBEAT_INTERVAL_S:
+                self._panel_held_logged_at = now
+                self.log(f"panels {sorted(held)} of {len(pv_list)} reported a lower Lifetime "
+                         f"— keeping their last values")
+        return totals, dailies, held
+
+    async def _check_idle_panels(self, pv_list, held: set[int]) -> None:
+        """'A panel stopped producing' Flow: a panel below _PANEL_ALIVE_W for
+        _PANEL_IDLE_S while the others produce. Fires once until it produces again."""
+        if len(pv_list) < 2:
+            return
+        if self._panel_idle_since is None:
+            self._panel_idle_since, self._panel_idle_alerted = {}, set()
+        powers = {idx: (pv.power or 0) / 10 for idx, pv in enumerate(pv_list, start=1) if idx not in held}
+        now = time.monotonic()
+        for idx, w in powers.items():
+            if w >= _PANEL_ALIVE_W:
+                self._panel_idle_since.pop(idx, None)
+                if idx in self._panel_idle_alerted:
+                    self._panel_idle_alerted.discard(idx)
+                    self.log(f"Panel {idx} producing again — {w:.0f}W")
+                continue
+            peers = sorted(p for j, p in powers.items() if j != idx)
+            if not peers or peers[len(peers) // 2] < _PANEL_PEER_W:
+                self._panel_idle_since.pop(idx, None)
+                continue
+            since = self._panel_idle_since.setdefault(idx, now)
+            if now - since >= _PANEL_IDLE_S and idx not in self._panel_idle_alerted:
+                self._panel_idle_alerted.add(idx)
+                self.log(f"Panel {idx} not producing for {(now - since) / 60:.0f} min "
+                         f"while the others produce (median {peers[len(peers) // 2]:.0f}W)")
+                await self._trigger("panel_not_producing", {"panel": idx})
+
     async def _poll(self) -> None:
         if not self._dtu:
             return
@@ -949,13 +1026,14 @@ class HoymilesDevice(Device):
 
         pv_list = data.pv_data or []
         self._last_pv_count = len(pv_list)
+        pv_totals, pv_dailies, held = self._hold_panels(pv_list)
         # Some DTUs (e.g. DTU-WLite-S with HMS-1600-4T) report dtu_power and
         # dtu_daily_energy as 0 even when individual PV data is correct.
         # Fall back to summing per-PV values so the main card always shows data.
         dtu_w     = (data.dtu_power       or 0) / 10
         dtu_today = (data.dtu_daily_energy or 0) / 1000
         pv_w      = sum((pv.power         or 0) for pv in pv_list) / 10
-        pv_today  = sum((pv.energy_daily  or 0) for pv in pv_list) / 1000
+        pv_today  = sum(pv_dailies) / 1000
         power_w   = dtu_w     if dtu_w     > 0 else pv_w
         today_raw = dtu_today if dtu_today > 0 else pv_today
         today_date = datetime.now(timezone.utc).date()
@@ -999,7 +1077,7 @@ class HoymilesDevice(Device):
                 f"skipping update, keeping last known value"
             )
         else:
-            await self._update_lifetime(sum(pv.energy_total or 0 for pv in pv_list), power_w)
+            await self._update_lifetime(sum(pv_totals), power_w)
 
         # Each block below is independently guarded: an unexpected field on one
         # DTU response (e.g. an attribute missing after a library update) must
@@ -1016,6 +1094,8 @@ class HoymilesDevice(Device):
             for idx, pv in enumerate((data.pv_data or []), start=1):
                 if idx > panel_count:
                     break
+                if idx in held:  # bad reading for this panel: keep its last tiles
+                    continue
                 sfx = f"pv{idx}"
                 await self._set(f"measure_power.{sfx}",   (pv.power   or 0) / 10)
                 await self._set(f"measure_voltage.{sfx}", (pv.voltage or 0) / 10)
@@ -1024,6 +1104,10 @@ class HoymilesDevice(Device):
             _LOGGER.debug(f"Per-panel capability update failed: {e}")
 
         # ── Flow triggers ──────────────────────────────────────────────────────
+        try:
+            await self._check_idle_panels(pv_list, held)
+        except Exception as e:
+            _LOGGER.debug(f"Idle panel check failed: {e}")
         try:
             await self._fire_flow_triggers(power_w, today_kwh)
         except Exception as e:
@@ -1035,7 +1119,7 @@ class HoymilesDevice(Device):
         if force_heartbeat or self._heartbeat_due():
             self.log(
                 f"poll ok | solar={power_w:.0f}W daily={today_kwh:.2f}kWh "
-                f"raw_daily={today_raw:.2f}kWh warn={warn_raw} "
+                f"raw_daily={today_raw:.2f}kWh ({'dtu' if dtu_today > 0 else 'panels'}) warn={warn_raw} "
                 f"failures={self._consecutive_errors}"
             )
 

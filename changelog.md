@@ -1,3 +1,8 @@
+v1.1.33
+
+Fixed Daily Energy and the panel tiles jumping around on DTUs with many panels: some DTUs return a few panels with empty values in a poll, mostly in low light. Those panels now keep their last values for that poll. Lifetime Energy also keeps updating instead of being skipped. A replaced microinverter is picked up after about 10 minutes.
+New Flow trigger "A panel stopped producing", with the panel number: fires when one panel stays below 5 W for 30 minutes while the other panels on the DTU produce, so clouds, dawn and dusk don't count.
+
 v1.1.32
 
 Updated the Hoymiles communication library to 0.7.4 (pinned, so every install gets the same tested version). Encrypted DTUs (DTU-Pro-S, DTU WLite-S) reject requests when their own clock is more than ~30 seconds off Homey's, which showed up as "no data" until a restart. The app now measures the DTU's clock offset and corrects for it, both during pairing and while running.

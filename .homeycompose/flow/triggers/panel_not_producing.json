@@ -1,0 +1,33 @@
+{
+  "id": "panel_not_producing",
+  "title": {
+    "en": "A panel stopped producing",
+    "nl": "Een paneel produceert niet meer",
+    "de": "Ein Panel produziert nicht mehr",
+    "fr": "Un panneau ne produit plus",
+    "it": "Un pannello non produce più",
+    "sv": "En panel producerar inte längre",
+    "no": "Et panel produserer ikke lenger",
+    "es": "Un panel ha dejado de producir",
+    "da": "Et panel producerer ikke længere",
+    "pl": "Panel przestał produkować"
+  },
+  "hint": {
+    "en": "Triggered when one panel stays below 5 W for 30 minutes while the other panels on this DTU produce (so clouds, dawn and dusk don't count). Fires once, then again only after that panel has produced again. A panel in permanent shade can trigger it too."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=hoymiles"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "panel",
+      "type": "number",
+      "title": { "en": "Panel number", "nl": "Paneelnummer" },
+      "example": 3
+    }
+  ]
+}
