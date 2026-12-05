@@ -24,7 +24,7 @@
 # possibly duplicating 217-218) are unconfirmed either way — left as-is.
 #
 # {code: {lang: text}} — lang is a 2-char Homey language code. Falls back
-# to "en" in _decode_warning() if the device's language isn't covered for
+# to "en" if the device's language isn't covered for
 # a given code (many codes only have "en" from the OpenDTU-only fallback).
 _WARNING_MESSAGES: dict[int, dict[str, str]] = {
     1: {"en": "Reset", "de": "Zurücksetzen", "es": "Reset", "fr": "Réinitialiser", "it": "Reset", "nl": "Resetten", "pl": "Resetuj"},
@@ -297,7 +297,7 @@ _WARNING_MESSAGES: dict[int, dict[str, str]] = {
 
 
 def known_fault_names(lang: str = "en") -> list[str]:
-    """All fault/warning names decode_warning() can produce, alphabetically.
+    """All fault/warning names in the table above, alphabetically.
     Used to populate the flow condition autocomplete — battery/BMS-specific
     names are filtered out there for non-hybrid devices, which have no
     battery attached."""
@@ -305,10 +305,26 @@ def known_fault_names(lang: str = "en") -> list[str]:
     return sorted(n for n in names if n)
 
 
-def decode_warning(code: int, lang: str = "en") -> str:
-    if not code:
+# warning_number is not a fault code: it counts the warnings the inverter
+# logged today (rises one at a time during the day, back near 0 the next
+# morning; S-Miles meanwhile says "Normal"). The real codes only go to the
+# cloud. So show the count, never the table text above for it.
+_WARNING_COUNT = {
+    "en": ("1 warning today", "{n} warnings today"),
+    "nl": ("1 waarschuwing vandaag", "{n} waarschuwingen vandaag"),
+    "de": ("1 Warnung heute", "{n} Warnungen heute"),
+    "fr": ("1 avertissement aujourd'hui", "{n} avertissements aujourd'hui"),
+    "it": ("1 avviso oggi", "{n} avvisi oggi"),
+    "sv": ("1 varning idag", "{n} varningar idag"),
+    "no": ("1 advarsel i dag", "{n} advarsler i dag"),
+    "es": ("1 aviso hoy", "{n} avisos hoy"),
+    "da": ("1 advarsel i dag", "{n} advarsler i dag"),
+    "pl": ("Ostrzeżenia dziś: 1", "Ostrzeżenia dziś: {n}"),
+}
+
+
+def describe_warning_count(count: int, lang: str = "en") -> str:
+    if not count:
         return "OK"
-    entry = _WARNING_MESSAGES.get(code)
-    if entry is None:
-        return f"Warning {code}"
-    return entry.get(lang) or entry.get("en") or f"Warning {code}"
+    one, many = _WARNING_COUNT.get(lang) or _WARNING_COUNT["en"]
+    return one if count == 1 else many.format(n=count)

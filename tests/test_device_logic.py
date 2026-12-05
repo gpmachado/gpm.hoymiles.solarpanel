@@ -792,3 +792,19 @@ lp._dtu = PollDTU(poll_data([prow(1000, 1, 1_250_100, 90, 300), prow(1000, 2, 1_
 asyncio.run(lp._poll_standard())
 assert lp.vals["meter_power"] == 3750.3, lp.vals                # and keeps advancing
 print("lifetime without panel count checks OK")
+
+
+# warning_number counts today's warnings (S-Miles says Normal while it reads 4/5,
+# HA shows it climbing 36 -> 40 over a day): show the count, never a fault.
+from app.lib.fault_codes import describe_warning_count  # noqa: E402
+
+assert describe_warning_count(0) == "OK"
+assert describe_warning_count(1) == "1 warning today"
+assert describe_warning_count(5, "nl") == "5 waarschuwingen vandaag"
+assert describe_warning_count(5, "xx") == "5 warnings today"
+wc = R({}, ["alarm_generic", "fault_description"])
+wc.homey = types.SimpleNamespace(i18n=types.SimpleNamespace(get_language=lambda: "en"))
+src = types.SimpleNamespace(frequency=6000, temperature=300)
+asyncio.run(wc._apply_shared_electrical_caps(src, 5))
+assert wc.vals["alarm_generic"] is False and wc.vals["fault_description"] == "5 warnings today", wc.vals
+print("warning count checks OK")

@@ -68,8 +68,8 @@ class HoymilesApp(App):
             device = card_arguments.get("device")
             if not device:
                 return False
-            current = device.get_capability_value("fault_description") or "OK"
-            return current != "OK"
+            # fault_description shows today's warning count, not a fault.
+            return bool(device.get_capability_value("alarm_generic"))
 
         async def _fault_is(card_arguments: Mapping[str, Any], **kwargs: Any) -> bool:
             device = card_arguments.get("device")

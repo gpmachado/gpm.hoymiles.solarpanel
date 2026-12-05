@@ -14,14 +14,13 @@ from app.drivers.hoymiles.driver import (
     capability_title, _ASSETS, _build_capabilities, _build_capabilities_options,
 )
 from app.lib import debug
-from app.lib.fault_codes import decode_warning as _decode_warning
+from app.lib.fault_codes import describe_warning_count as _describe_warnings
 from app.lib.local_time import local_date, real_tz_name, resolve_tz
 from homey.device import Device
 from hoymiles_wifi.dtu import DTU
 
 _LOGGER = logging.getLogger(__name__)
 
-_INFORMATIONAL_WARN_MAX = 255
 _BACKOFF_NIGHT = 30 * 60   # seconds
 _BACKOFF_DAY   =  5 * 60   # seconds
 _BACKOFF_W100_NO_DATA = 30 * 60  # seconds
@@ -993,7 +992,7 @@ class HoymilesDevice(Device):
                     if self.has_capability("alarm_generic"):
                         await self._set("alarm_generic", False)
                     if self.has_capability("fault_description"):
-                        await self._set("fault_description", _decode_warning(0))
+                        await self._set("fault_description", _describe_warnings(0))
                 # Log immediately on the first failure and exactly when it crosses the
                 # unavailable threshold; otherwise throttle so a long outage doesn't
                 # burn through the ~100-line diagnostic report with identical lines.
@@ -1017,7 +1016,7 @@ class HoymilesDevice(Device):
                 if self.has_capability("alarm_generic"):
                     await self._set("alarm_generic", False)
                 if self.has_capability("fault_description"):
-                    await self._set("fault_description", _decode_warning(0))
+                    await self._set("fault_description", _describe_warnings(0))
             no_data_for = now - self._first_no_data_at
             last_ok = (
                 "never" if self._last_poll_ok_at is None
@@ -1207,8 +1206,10 @@ class HoymilesDevice(Device):
         just factored out so single- and three-phase don't repeat them."""
         await self._set("measure_frequency",   (source.frequency or 0) / 100)
         await self._set("measure_temperature", self._decode_temp(source.temperature or 0))
-        await self._set("alarm_generic",       warn_raw > _INFORMATIONAL_WARN_MAX)
-        await self._set("fault_description",   _decode_warning(warn_raw, self._lang()))
+        # warning_number counts today's warnings; it is not a fault code, so it
+        # never raises the alarm — the tile just shows the count.
+        await self._set("alarm_generic",       False)
+        await self._set("fault_description",   _describe_warnings(warn_raw, self._lang()))
 
     async def _poll_single_phase(self, data) -> None:
         sgs = (data.sgs_data or [None])[0]
@@ -1469,11 +1470,12 @@ class HoymilesDevice(Device):
         else:
             is_producing = power_w > _PRODUCTION_START_W
 
-        # Fault/alarm detected — edge-triggered, only on the OK → fault transition
-        # (fault_description was already updated earlier in this poll).
+        # Fault/alarm detected — edge-triggered, only on the OK → fault transition.
+        # Follows alarm_generic, not fault_description: that now shows today's
+        # warning count, which is not a fault.
         if self.has_capability("fault_description"):
             description = self.get_capability_value("fault_description") or "OK"
-            has_fault = description != "OK"
+            has_fault = bool(self.get_capability_value("alarm_generic"))
             if self._had_fault is None:
                 self._had_fault = has_fault
             elif has_fault and not self._had_fault:
