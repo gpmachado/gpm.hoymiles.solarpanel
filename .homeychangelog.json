@@ -91,5 +91,8 @@
   },
   "1.1.32": {
     "en": "Updated the Hoymiles communication library to 0.7.4. Encrypted DTUs (DTU-Pro-S, DTU WLite-S) reject requests when their clock is more than ~30 seconds off Homey's, which showed up as \"no data\" until a restart: the app now measures the DTU's clock offset and corrects for it, both during pairing and while running."
+  },
+  "1.1.33": {
+    "en": "Fixed Daily Energy and the panel tiles jumping around on DTUs with many panels: some DTUs return a few panels with empty values in a poll, mostly in low light. Those panels now keep their last values for that poll, and Lifetime Energy keeps updating instead of being skipped. New Flow trigger 'A panel stopped producing', with the panel number: fires when one panel stays below 5 W for 30 minutes while the other panels on the DTU produce."
   }
 }
