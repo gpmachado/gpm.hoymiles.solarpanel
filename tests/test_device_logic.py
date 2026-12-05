@@ -405,6 +405,7 @@ out = buf.getvalue()
 assert "from dtu-201" in out and "from dtu-202" not in out, out
 assert "Response" not in out and "wifi-password" not in out, out
 assert "timeout dtu-201" in out and "timeout dtu-202" in out, out
+assert "hoymiles_wifi[dtu-201]" in out and "hoymiles_wifi[dtu-202]" in out, out  # device tagged
 print("debug scope checks OK")
 
 
@@ -575,23 +576,24 @@ print("dtu clock offset checks OK")
 # zeroed, so the summed Lifetime dropped 1-5 MWh and Daily Energy jumped around.
 def pvs(*rows):
     return [types.SimpleNamespace(serial_number=1000 + i // 4, port_number=i % 4 + 1,
-                                  energy_total=t, energy_daily=d, power=w)
+                                  energy_total=t, energy_daily=d, power=w,
+                                  voltage=2300, current=100)
             for i, (t, d, w) in enumerate(rows)]
 
 
 ph = R({}, [])
 ph.logs = []
 ph.log = ph.logs.append
-tot, day, held = ph._hold_panels(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)))
+tot, day, held, dead = ph._hold_panels(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)))
 assert held == set() and sum(tot) == 3_750_000 and sum(day) == 240
-tot, day, held = ph._hold_panels(pvs((1_250_005, 85, 300), (0, 0, 0), (1_200_004, 74, 290)))
+tot, day, held, dead = ph._hold_panels(pvs((1_250_005, 85, 300), (0, 0, 0), (1_200_004, 74, 290)))
 assert held == {2} and sum(tot) == 3_750_009 and sum(day) == 249, (held, tot, day)
 assert "panels [2] of 3 reported a lower Lifetime" in ph.logs[-1], ph.logs
-tot, day, held = ph._hold_panels(pvs((1_250_010, 90, 300), (1_300_020, 95, 310), (1_200_008, 78, 290)))
+tot, day, held, dead = ph._hold_panels(pvs((1_250_010, 90, 300), (1_300_020, 95, 310), (1_200_008, 78, 290)))
 assert held == set() and sum(day) == 263
 # Replaced microinverter on panel 3: held for 9 polls, accepted on the 10th.
 for n in range(1, dev._PANEL_RESET_POLLS + 1):
-    tot, day, held = ph._hold_panels(pvs((1_250_010, 90, 300), (1_300_020, 95, 310), (500 + n, 5, 280)))
+    tot, day, held, dead = ph._hold_panels(pvs((1_250_010, 90, 300), (1_300_020, 95, 310), (500 + n, 5, 280)))
     assert (held == {3}) == (n < dev._PANEL_RESET_POLLS), (n, held)
 assert tot[2] == 500 + dev._PANEL_RESET_POLLS and "new baseline" in ph.logs[-1], ph.logs
 print("panel hold checks OK")
@@ -616,19 +618,177 @@ try:
     sunny = lambda w2: pvs((1, 0, 3000), (1, 0, w2), (1, 0, 2900))  # noqa: E731
     for minute in range(0, 31, 5):                     # panel 2 dead in full sun
         clock[0] = minute * 60
-        asyncio.run(idl._check_idle_panels(sunny(0), set()))
+        asyncio.run(idl._check_idle_panels(sunny(0)))
     assert idl.fired == ["panel_not_producing"] and idl.tokens == [{"panel": 2}], idl.fired
     clock[0] = 60 * 60
-    asyncio.run(idl._check_idle_panels(sunny(0), set()))
+    asyncio.run(idl._check_idle_panels(sunny(0)))
     assert len(idl.fired) == 1                          # once per episode
-    asyncio.run(idl._check_idle_panels(sunny(400), set()))   # back: re-armed
+    asyncio.run(idl._check_idle_panels(sunny(400)))   # back: re-armed
     for minute in range(61, 120, 5):                   # dusk: everyone low, never fires
         clock[0] = minute * 60
-        asyncio.run(idl._check_idle_panels(pvs((1, 0, 100), (1, 0, 0), (1, 0, 150)), set()))
-    for minute in range(120, 160, 5):                  # held (bad reading) polls don't count
+        asyncio.run(idl._check_idle_panels(pvs((1, 0, 100), (1, 0, 0), (1, 0, 150))))
+    # A held panel reporting 0 W is a dead microinverter, not a bad reading to
+    # ignore: it must still fire (12-05 follow-up).
+    for minute in range(120, 156, 5):
         clock[0] = minute * 60
-        asyncio.run(idl._check_idle_panels(sunny(0), {2}))
-    assert len(idl.fired) == 1, idl.fired
+        asyncio.run(idl._check_idle_panels(sunny(0)))
+    assert len(idl.fired) == 2 and idl.tokens[-1] == {"panel": 2}, (idl.fired, idl.tokens)
 finally:
     dev.time = _real_time
 print("idle panel checks OK")
+
+
+# 12-05 follow-up A: a panel that dies after producing is held for Lifetime/Daily,
+# but after _PANEL_RESET_POLLS all-zero polls it must show 0 W (not a frozen last
+# value) and still be seen by the idle check. All zeros never become the Lifetime.
+dp = R({}, [])
+dp.logs = []
+dp.log = dp.logs.append
+dp._hold_panels(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)))
+zeroed = ((1_250_000, 80, 300), (0, 0, 0), (1_200_000, 70, 290))
+for n in range(1, dev._PANEL_RESET_POLLS + 1):
+    tot, day, held, dead = dp._hold_panels(pvs(*zeroed))
+    assert dead == ({2} if n >= dev._PANEL_RESET_POLLS else set()), (n, dead)
+assert held == {2} and sum(tot) == 3_750_000 and sum(day) == 240, (held, tot, day)
+assert any("nothing but zeros" in line for line in dp.logs), dp.logs
+print("dead panel hold checks OK")
+
+
+# 12-05 follow-up B: a whole row with no serial number keeps the identity that
+# position had in the previous poll, so the hold still catches it.
+ns = R({}, [])
+ns._hold_panels(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)))
+blank = pvs((1_250_000, 80, 300), (0, 0, 0), (1_200_000, 70, 290))
+blank[1].serial_number, blank[1].port_number = 0, 0
+tot, day, held, dead = ns._hold_panels(blank)
+assert held == {2} and sum(tot) == 3_750_000 and sum(day) == 240, (held, tot, day)
+print("panel without serial checks OK")
+
+
+# 12-05 follow-up C: Daily Energy never drops on an incomplete poll (a panel held,
+# or fewer panels than configured) — DTU total or panel sum, same rule. A complete
+# poll may come back lower (dawn reset) and is still accepted.
+class PollDTU:
+    def __init__(self, obj):
+        self.obj = obj
+
+    async def async_get_real_data_new(self):
+        return self.obj
+
+
+def poll_data(rows, dtu_w, dtu_daily):
+    return types.SimpleNamespace(
+        device_serial_number="1", dtu_power=dtu_w * 10, dtu_daily_energy=dtu_daily,
+        pv_data=rows, tgs_data=[],
+        sgs_data=[types.SimpleNamespace(voltage=2300, current=100, frequency=5000,
+                                        temperature=300, warning_number=0)],
+    )
+
+
+def poll_dev(panel_count=3):
+    d = R({"panel_count": panel_count}, drv._build_capabilities(panel_count, False, False))
+    d._get_sunrise_sunset = lambda: None
+    d.homey = types.SimpleNamespace(
+        i18n=types.SimpleNamespace(get_language=lambda: "en"), flow=types.SimpleNamespace())
+    d.logs = []
+    d.log = d.logs.append
+    return d
+
+
+pe = poll_dev()
+pe._dtu = PollDTU(poll_data(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)), 120, 0))
+asyncio.run(pe._poll_standard())
+assert abs(pe.vals["meter_power.today"] - 0.24) < 1e-9, pe.vals
+pe._dtu = PollDTU(poll_data(pvs((1_250_000, 80, 300), (0, 0, 0), (1_200_000, 70, 290)), 120, 0))
+asyncio.run(pe._poll_standard())
+assert abs(pe.vals["meter_power.today"] - 0.24) < 1e-9, pe.vals      # held panel: no drop
+pe._dtu = PollDTU(poll_data(pvs((1_250_000, 80, 300), (1_300_000, 90, 310)), 120, 0))
+asyncio.run(pe._poll_standard())
+# A row missing entirely keeps its last Daily in the sum (the hold), so the tile
+# still does not drop — and Panel Count is not consulted (1.1.34).
+assert abs(pe.vals["meter_power.today"] - 0.24) < 1e-9, pe.vals
+pe._dtu = PollDTU(poll_data(pvs((1_250_000, 5, 300), (1_300_000, 5, 310), (1_200_000, 5, 290)), 120, 0))
+asyncio.run(pe._poll_standard())
+assert abs(pe.vals["meter_power.today"] - 0.015) < 1e-9, pe.vals     # complete poll: accepted
+print("daily on incomplete poll checks OK")
+
+
+# Same poll path, tile side: the dead panel shows 0 W after the threshold while
+# Lifetime keeps the last good sum (never reset to 0).
+td = poll_dev()
+td._dtu = PollDTU(poll_data(pvs((1_250_000, 80, 300), (1_300_000, 90, 310), (1_200_000, 70, 290)), 300, 0))
+asyncio.run(td._poll_standard())
+assert td.vals["measure_power.pv2"] == 31 and td.vals["meter_power"] == 3750.0, td.vals
+for _ in range(dev._PANEL_RESET_POLLS):
+    td._dtu = PollDTU(poll_data(pvs((1_250_000, 80, 300), (0, 0, 0), (1_200_000, 70, 290)), 300, 0))
+    asyncio.run(td._poll_standard())
+assert td.vals["measure_power.pv2"] == 0 and td.vals["measure_power.pv1"] == 30, td.vals
+assert td.vals["meter_power"] == 3750.0, td.vals
+print("dead panel tile checks OK")
+
+
+# 12-05 follow-up D: a held panel's Daily from yesterday must not leak into today
+# (its Lifetime is still held at dawn, so the stored Daily would be added).
+md = MR({}, {"dailyLocalDate": "2026-11-22", "dailyStale": False})
+md._panel_held = {(1000, 1): [1_250_000, 2300, 0]}
+md._local_date = _on("2026-11-23")
+asyncio.run(md._maybe_reset_daily())
+assert md._panel_held[(1000, 1)] == [1_250_000, 0.0, 0], md._panel_held
+print("held daily across midnight checks OK")
+
+
+# 12-05 review: the Daily clamp must not apply to a poll that is "incomplete"
+# forever — Panel Count above the real number of panels, or a dead panel.
+# Otherwise yesterday's total (which the DTU still reports for a few polls after
+# production starts) is written once and then locked in for the whole day.
+mis = poll_dev(panel_count=4)                      # configured 4, the DTU has 3
+mis._dtu = PollDTU(poll_data(pvs((1_250_000, 5200, 300), (1_300_000, 0, 310), (1_200_000, 0, 290)), 120, 5200))
+asyncio.run(mis._poll_standard())                  # dawn: the DTU still shows yesterday
+assert abs(mis.vals["meter_power.today"] - 5.2) < 1e-9, mis.vals
+mis._dtu = PollDTU(poll_data(pvs((1_250_000, 50, 300), (1_300_000, 0, 310), (1_200_000, 0, 290)), 120, 50))
+asyncio.run(mis._poll_standard())                  # DTU resets: the tile must follow
+assert abs(mis.vals["meter_power.today"] - 0.05) < 1e-9, mis.vals
+
+dead_d = poll_dev()                                # 3 panels, panel 2 dies
+dead_d._dtu = PollDTU(poll_data(pvs((1_250_000, 5200, 300), (1_300_000, 0, 310), (1_200_000, 0, 290)), 120, 5200))
+asyncio.run(dead_d._poll_standard())
+for _ in range(dev._PANEL_RESET_POLLS):            # held -> dead, still all zeros
+    dead_d._dtu = PollDTU(poll_data(pvs((1_250_000, 5200, 300), (0, 0, 0), (1_200_000, 0, 290)), 120, 5200))
+    asyncio.run(dead_d._poll_standard())
+dead_d._dtu = PollDTU(poll_data(pvs((1_250_000, 50, 300), (0, 0, 0), (1_200_000, 0, 290)), 120, 50))
+asyncio.run(dead_d._poll_standard())
+assert abs(dead_d.vals["meter_power.today"] - 0.05) < 1e-9, dead_d.vals
+print("daily stuck-total checks OK")
+
+
+# 1.1.34: a panel that disappears from the poll entirely (the DTU sends fewer
+# rows than before) keeps its last totals in the sum, and Lifetime Energy is no
+# longer gated on Panel Count (never lowered since 1.1.26, so a value above the
+# rows the DTU sends froze the meter for good).
+def prow(sn, port, total, daily, power):
+    return types.SimpleNamespace(serial_number=sn, port_number=port, energy_total=total,
+                                 energy_daily=daily, power=power, voltage=2300, current=100)
+
+
+rows3 = [prow(1000, 1, 1_250_000, 80, 300), prow(1000, 2, 1_300_000, 90, 310),
+         prow(1000, 3, 1_200_000, 70, 290)]
+mp = R({}, [])
+mp._hold_panels(rows3)
+tot, day, held, dead = mp._hold_panels([rows3[0], rows3[2]])   # port 2 missing entirely
+assert sum(tot) == 3_750_000 and sum(day) == 240, (tot, day)
+assert all(not isinstance(k[0], str) for k in mp._panel_held), mp._panel_held
+# Same row count, other identities (10D3 a311 -> a303): never add the old ones on top.
+tot, day, held, dead = mp._hold_panels([prow(77, p.port_number, p.energy_total, p.energy_daily, p.power)
+                                        for p in rows3])
+assert sum(tot) == 3_750_000, tot
+print("missing panel checks OK")
+
+lp = poll_dev(panel_count=4)                                    # 4 configured, 3 real
+lp._dtu = PollDTU(poll_data(rows3, 120, 0))
+asyncio.run(lp._poll_standard())
+assert lp.vals["meter_power"] == 3750.0, lp.vals                # written, not skipped
+lp._dtu = PollDTU(poll_data([prow(1000, 1, 1_250_100, 90, 300), prow(1000, 2, 1_300_100, 100, 310),
+                             prow(1000, 3, 1_200_100, 80, 290)], 120, 0))
+asyncio.run(lp._poll_standard())
+assert lp.vals["meter_power"] == 3750.3, lp.vals                # and keeps advancing
+print("lifetime without panel count checks OK")

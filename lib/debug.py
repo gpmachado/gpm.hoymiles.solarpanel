@@ -24,6 +24,9 @@ _force = False
 
 class _Filter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
+        # Tag every line with the DTU it belongs to: with two or more devices
+        # polling, hoymiles_wifi's own lines are otherwise indistinguishable.
+        record.scope = scope.get() or "-"
         if record.module == "crypt_util" or str(record.msg).lstrip("[*] ").startswith("Response:"):
             return False
         return record.levelno >= logging.WARNING or _force or scope.get() in _enabled
@@ -36,7 +39,7 @@ def install(force: bool = False) -> None:
     global _force
     _force = force
     handler = logging.StreamHandler(sys.stdout)
-    handler.setFormatter(logging.Formatter("[%(levelname)s] %(name)s: %(message)s"))
+    handler.setFormatter(logging.Formatter("[%(levelname)s] %(name)s[%(scope)s]: %(message)s"))
     handler.addFilter(_Filter())
     for name in ("app", "hoymiles_wifi"):
         logger = logging.getLogger(name)

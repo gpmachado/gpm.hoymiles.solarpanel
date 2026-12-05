@@ -1,3 +1,11 @@
+v1.1.34
+
+A panel that reports empty values in a poll keeps its last Lifetime and Daily for that poll, and a whole empty row (no serial number) keeps the identity its position had before — so Daily Energy and the panel tiles stop jumping on DTUs with many panels.
+A panel that has been all zeros for about 10 minutes now shows 0 W instead of its last value, and the "A panel stopped producing" Flow can fire for it after 30 minutes. Its Lifetime and Daily keep the last good values, and every panel starts the new day at 0 so yesterday's Daily is never added to today.
+Daily Energy no longer drops on a poll where a panel had to be held. A complete poll still follows the DTU, so the morning reset keeps working, and a permanently incomplete setup (a dead panel, or Panel Count set higher than the real number of panels) can no longer lock in yesterday's total.
+Fixed Lifetime Energy freezing for good when the DTU sends fewer panels than the Panel Count setting: a panel missing from the poll keeps its last total in the sum, and Panel Count is no longer consulted.
+Diagnostic reports: every log line now shows which DTU it belongs to, the "poll ok" line shows how many panels were held, and the "implausible drop" line is limited to once every 15 minutes.
+
 v1.1.33
 
 Fixed Daily Energy and the panel tiles jumping around on DTUs with many panels: some DTUs return a few panels with empty values in a poll, mostly in low light. Those panels now keep their last values for that poll. Lifetime Energy also keeps updating instead of being skipped. A replaced microinverter is picked up after about 10 minutes.

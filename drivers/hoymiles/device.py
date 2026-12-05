@@ -99,6 +99,9 @@ class HoymilesDevice(Device):
     _last_pv_count: int = 0           # panels in the last good poll — used by restore_capabilities
     _panel_held: dict | None = None   # (serial, port) -> [lifetime Wh, daily Wh, lower polls in a row]
     _panel_held_logged_at: float = float("-inf")
+    _panel_key_index: dict | None = None  # row position -> (serial, port) last seen there
+    _panel_rows_max: int = 0          # most rows one poll has listed (fill in missing panels only below it)
+    _drop_logged_at: float = float("-inf")  # last "implausible drop" line (throttled)
     _panel_idle_since: dict | None = None  # panel number -> monotonic time it went idle among producing peers
     _panel_idle_alerted: set | None = None  # panels already reported as not producing
 
@@ -672,6 +675,11 @@ class HoymilesDevice(Device):
             return
         self._daily_local_date = today
         self._last_poll_ok_daily = 0.0
+        # Every panel starts the day at 0 Wh — including held ones, otherwise a
+        # dead panel's frozen Daily (from yesterday) would be added to today's
+        # total at dawn, when its Lifetime is still held.
+        for entry in (self._panel_held or {}).values():
+            entry[1] = 0.0
         await self._set_daily_stale(True)
         if self.has_capability("meter_power.today"):
             await self._set("meter_power.today", 0)
@@ -720,30 +728,58 @@ class HoymilesDevice(Device):
             self.log(f"meter_power: drop to {total_wh}Wh confirmed on second poll — accepting as new baseline")
             self._last_lifetime_wh = total_wh
             self._pending_lower_wh = None
+            self._drop_logged_at = float("-inf")  # a later outage logs immediately
             await self._set("meter_power", total_wh / 1000)
         else:
-            self.log(
-                f"meter_power: implausible drop ({self._last_lifetime_wh}Wh -> {total_wh}Wh) — "
-                f"skipping, keeping last known value pending confirmation"
-            )
+            # Throttled: while a DTU keeps returning short polls this repeats on
+            # every poll and fills the ~100-line diagnostic report with it.
+            now = time.monotonic()
+            if (self._debug_on or debug.active(None)
+                    or now - self._drop_logged_at >= _HEARTBEAT_INTERVAL_S):
+                self._drop_logged_at = now
+                self.log(
+                    f"meter_power: implausible drop ({self._last_lifetime_wh}Wh -> {total_wh}Wh) — "
+                    f"skipping, keeping last known value pending confirmation"
+                )
             self._pending_lower_wh = total_wh
 
-    def _hold_panels(self, pv_list) -> tuple[list[float], list[float], set[int]]:
-        """Per-panel Lifetime and Daily (Wh), plus the numbers of the panels held.
+    def _hold_panels(self, pv_list) -> tuple[list[float], list[float], set[int], set[int]]:
+        """Per-panel Lifetime and Daily (Wh), the panels held, and the ones treated as dead.
 
         Some DTUs with many panels return a few of them zeroed in a poll — other
         ones every time, mostly in low light (16-panel NL report: the summed
         Lifetime 1-5 MWh low on most morning polls, Daily Energy jumping). A
         panel's Lifetime never goes down, so a lower one marks that panel's whole
-        reading as bad: use its last good values instead. A lower Lifetime on
-        _PANEL_RESET_POLLS polls in a row (replaced microinverter) is accepted."""
+        reading as bad: use its last good values instead. A lower *non-zero*
+        Lifetime on _PANEL_RESET_POLLS polls in a row (replaced microinverter) is
+        accepted as its new baseline. All zeros never become the new Lifetime (a
+        dead microinverter must not reset it to 0), but after _PANEL_RESET_POLLS of
+        them the panel is "dead": its tiles show 0 W instead of a frozen last
+        value, and the idle check can alert on it.
+
+        Panels that earlier polls knew and this one does not list at all keep
+        their last totals in the sum: the DTU can send fewer rows than Panel
+        Count (which is never lowered since 1.1.26), and the summed Lifetime
+        must not freeze behind that."""
         if self._panel_held is None:
             self._panel_held = {}
-        totals, dailies, held = [], [], set()
+        if self._panel_key_index is None:
+            self._panel_key_index = {}
+        totals, dailies, held, dead = [], [], set(), set()
+        used: set = set()
         for idx, pv in enumerate(pv_list, start=1):
             sn, port = int(pv.serial_number or 0), int(pv.port_number or 0)
-            key = (sn, port) if sn else ("panel", idx)
-            total, daily = float(pv.energy_total or 0), float(pv.energy_daily or 0)
+            if sn:
+                key = (sn, port)
+                self._panel_key_index[idx] = key
+            else:
+                # Whole row empty (no serial at all): keep using what this
+                # position reported in the previous poll, or the hold would
+                # start from a zero baseline every time.
+                key = self._panel_key_index.get(idx) or ("panel", idx)
+            used.add(key)
+            raw_total = float(pv.energy_total or 0)
+            total, daily = raw_total, float(pv.energy_daily or 0)
             last = self._panel_held.get(key)
             if last is None or total >= last[0] - 10:
                 self._panel_held[key] = [total, daily, 0]
@@ -755,24 +791,44 @@ class HoymilesDevice(Device):
                 last[2] += 1
                 total, daily = last[0], last[1]
                 held.add(idx)
+                if raw_total <= 0 and last[2] >= _PANEL_RESET_POLLS:
+                    dead.add(idx)
+                    if last[2] == _PANEL_RESET_POLLS:
+                        self.log(f"Panel {idx}: nothing but zeros for {last[2]} polls — "
+                                 f"showing 0 W (Lifetime and Daily kept)")
             totals.append(total)
             dailies.append(daily)
+        # Known panels missing from this poll entirely (an inverter dropped out).
+        # Index placeholders are skipped — they are not a real panel identity.
+        # Only when this poll lists fewer rows than before: with as many rows
+        # but other identities (e.g. a 10D3 switching a311 -> a303), adding the
+        # old ones would count the same panels twice — phantom generation.
+        self._panel_rows_max = max(self._panel_rows_max, len(pv_list))
+        if len(pv_list) < self._panel_rows_max:
+            for key, last in self._panel_held.items():
+                if key not in used and key[0] != "panel":
+                    totals.append(last[0])
+                    dailies.append(last[1])
         if held:
             now = time.monotonic()
             if self._debug_on or now - self._panel_held_logged_at >= _HEARTBEAT_INTERVAL_S:
                 self._panel_held_logged_at = now
                 self.log(f"panels {sorted(held)} of {len(pv_list)} reported a lower Lifetime "
                          f"— keeping their last values")
-        return totals, dailies, held
+        return totals, dailies, held, dead
 
-    async def _check_idle_panels(self, pv_list, held: set[int]) -> None:
+    async def _check_idle_panels(self, pv_list) -> None:
         """'A panel stopped producing' Flow: a panel below _PANEL_ALIVE_W for
-        _PANEL_IDLE_S while the others produce. Fires once until it produces again."""
+        _PANEL_IDLE_S while the others produce. Fires once until it produces again.
+
+        Held panels are checked too: a held reading whose power is still 0 W is
+        exactly a dead microinverter being zeroed by the DTU, which is what this
+        alert is for."""
         if len(pv_list) < 2:
             return
         if self._panel_idle_since is None:
             self._panel_idle_since, self._panel_idle_alerted = {}, set()
-        powers = {idx: (pv.power or 0) / 10 for idx, pv in enumerate(pv_list, start=1) if idx not in held}
+        powers = {idx: (pv.power or 0) / 10 for idx, pv in enumerate(pv_list, start=1)}
         now = time.monotonic()
         for idx, w in powers.items():
             if w >= _PANEL_ALIVE_W:
@@ -1026,7 +1082,7 @@ class HoymilesDevice(Device):
 
         pv_list = data.pv_data or []
         self._last_pv_count = len(pv_list)
-        pv_totals, pv_dailies, held = self._hold_panels(pv_list)
+        pv_totals, pv_dailies, held, dead = self._hold_panels(pv_list)
         # Some DTUs (e.g. DTU-WLite-S with HMS-1600-4T) report dtu_power and
         # dtu_daily_energy as 0 even when individual PV data is correct.
         # Fall back to summing per-PV values so the main card always shows data.
@@ -1043,6 +1099,21 @@ class HoymilesDevice(Device):
                 await self._set_daily_stale(False)
             else:
                 today_kwh = 0.0
+        # A poll that had to hold a panel (and not one that is dead) can only
+        # under-report the day's total, whatever the source — the DTU's own daily
+        # or the panel sum. Never let the tile drop on one of those.
+        # Deliberately NOT "fewer panels than panel_count" and NOT dead panels:
+        # both are permanent (Panel Count can be configured higher than the real
+        # number of panels, a dead panel is held forever), and then yesterday's
+        # total — which the DTU can still report for a few polls after production
+        # starts — would be locked in for the whole day.
+        if (
+            (held - dead)
+            and not self._daily_stale
+            and self._last_poll_ok_daily
+            and today_kwh < self._last_poll_ok_daily
+        ):
+            today_kwh = self._last_poll_ok_daily
         if (
             today_raw == 0
             and power_w <= 5
@@ -1067,17 +1138,14 @@ class HoymilesDevice(Device):
         # meter_power (lifetime) has no DTU-level field to fall back to — the
         # protocol only exposes dtu_power/dtu_daily_energy at that level, not
         # a cumulative total (confirmed against hoymiles_wifi's RealDataNew
-        # protobuf). So it's summed from pv_data alone, which makes it
-        # vulnerable to a poll where fewer panels report than configured: the
-        # sum would be incomplete, understating the true total. Skip the
-        # update entirely when that happens, instead of writing a short count.
-        if len(pv_list) < panel_count:
-            self.log(
-                f"meter_power: only {len(pv_list)}/{panel_count} panels reported — "
-                f"skipping update, keeping last known value"
-            )
-        else:
-            await self._update_lifetime(sum(pv_totals), power_w)
+        # protobuf). So it's summed from pv_data alone. Bad or missing panel
+        # readings are already handled inside _hold_panels (last good values,
+        # including panels this poll does not list at all), and a drop that
+        # still gets through is rejected by _update_lifetime — so the sum can be
+        # written as-is. It is deliberately NOT gated on Panel Count: that
+        # setting is never lowered since 1.1.26, and gating on it froze Lifetime
+        # Energy for good whenever it was higher than the rows the DTU sends.
+        await self._update_lifetime(sum(pv_totals), power_w)
 
         # Each block below is independently guarded: an unexpected field on one
         # DTU response (e.g. an attribute missing after a library update) must
@@ -1094,7 +1162,10 @@ class HoymilesDevice(Device):
             for idx, pv in enumerate((data.pv_data or []), start=1):
                 if idx > panel_count:
                     break
-                if idx in held:  # bad reading for this panel: keep its last tiles
+                if idx in held and idx not in dead:
+                    # Bad reading for this panel: keep its last tiles. A panel
+                    # that has been all zeros for _PANEL_RESET_POLLS is dead, not
+                    # glitching — show 0 W instead of a frozen last value.
                     continue
                 sfx = f"pv{idx}"
                 await self._set(f"measure_power.{sfx}",   (pv.power   or 0) / 10)
@@ -1105,7 +1176,7 @@ class HoymilesDevice(Device):
 
         # ── Flow triggers ──────────────────────────────────────────────────────
         try:
-            await self._check_idle_panels(pv_list, held)
+            await self._check_idle_panels(pv_list)
         except Exception as e:
             _LOGGER.debug(f"Idle panel check failed: {e}")
         try:
@@ -1119,7 +1190,8 @@ class HoymilesDevice(Device):
         if force_heartbeat or self._heartbeat_due():
             self.log(
                 f"poll ok | solar={power_w:.0f}W daily={today_kwh:.2f}kWh "
-                f"raw_daily={today_raw:.2f}kWh ({'dtu' if dtu_today > 0 else 'panels'}) warn={warn_raw} "
+                f"raw_daily={today_raw:.2f}kWh ({'dtu' if dtu_today > 0 else 'panels'}) "
+                f"held={len(held)}/{len(pv_list)} warn={warn_raw} "
                 f"failures={self._consecutive_errors}"
             )
 
