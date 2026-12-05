@@ -1,5 +1,5 @@
 {
-  "1.1.34": {
+  "1.1.35": {
     "en": "Daily Energy and the panel tiles no longer jump on DTUs with many panels: a panel with an empty reading keeps its last values. A panel that stays at zero now shows 0 W and can trigger the 'A panel stopped producing' Flow. Fixed Lifetime Energy freezing when Panel Count is higher than the number of panels the DTU reports. Fault / Alarm Detail now shows the number of warnings logged today instead of a wrong fault name (the DTU sends a count, not a fault code)."
   },
   "1.1.26": {
