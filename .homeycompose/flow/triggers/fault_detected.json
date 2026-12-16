@@ -13,7 +13,16 @@
     "pl": "Wykryto usterkę/alarm"
   },
   "hint": {
-    "en": "Triggered when the microinverter transitions from OK into a fault/alarm state (fires once per new fault, not on every poll while it persists)."
+    "en": "Triggered when the microinverter transitions from OK into a fault/alarm state (fires once per new fault, not on every poll while it persists).",
+    "nl": "Wordt geactiveerd wanneer de micro-omvormer van OK naar een storing/alarm gaat (één keer per nieuwe storing, niet bij elke uitlezing zolang die aanhoudt).",
+    "de": "Wird ausgelöst, wenn der Mikrowechselrichter von OK in einen Störungs-/Alarmzustand wechselt (einmal pro neuer Störung, nicht bei jeder Abfrage, solange sie anhält).",
+    "fr": "Déclenché quand le micro-onduleur passe de OK à un état de défaut/alarme (une fois par nouveau défaut, pas à chaque interrogation tant qu'il persiste).",
+    "it": "Attivato quando il microinverter passa da OK a uno stato di guasto/allarme (una volta per ogni nuovo guasto, non a ogni lettura finché persiste).",
+    "sv": "Utlöses när mikroväxelriktaren går från OK till fel-/larmläge (en gång per nytt fel, inte vid varje avläsning medan det kvarstår).",
+    "no": "Utløses når mikrovekselretteren går fra OK til feil-/alarmtilstand (én gang per ny feil, ikke ved hver avlesning mens den varer).",
+    "es": "Se activa cuando el microinversor pasa de OK a un estado de fallo/alarma (una vez por cada fallo nuevo, no en cada lectura mientras persiste).",
+    "da": "Udløses når mikrovekselretteren går fra OK til fejl-/alarmtilstand (én gang pr. ny fejl, ikke ved hver aflæsning, mens den varer).",
+    "pl": "Uruchamiany, gdy mikrofalownik przechodzi ze stanu OK w stan usterki/alarmu (raz na każdą nową usterkę, nie przy każdym odczycie, dopóki trwa)."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "description",
       "type": "string",
-      "title": { "en": "Fault Description" }
+      "title": {
+        "en": "Fault Description",
+        "nl": "Storingsomschrijving",
+        "de": "Störungsbeschreibung",
+        "fr": "Description du défaut",
+        "it": "Descrizione del guasto",
+        "sv": "Felbeskrivning",
+        "no": "Feilbeskrivelse",
+        "es": "Descripción del fallo",
+        "da": "Fejlbeskrivelse",
+        "pl": "Opis usterki"
+      }
     }
   ]
 }

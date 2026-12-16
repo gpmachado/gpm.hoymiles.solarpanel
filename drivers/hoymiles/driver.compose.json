@@ -76,7 +76,18 @@
         "da": "Lokal IP på din Hoymiles DTU (f.eks. 192.168.1.201)",
         "pl": "Lokalny adres IP twojego Hoymiles DTU (np. 192.168.1.201)"
       },
-      "placeholder": { "en": "192.168.1.201" }
+      "placeholder": {
+        "en": "192.168.1.201",
+        "nl": "192.168.1.201",
+        "de": "192.168.1.201",
+        "fr": "192.168.1.201",
+        "it": "192.168.1.201",
+        "sv": "192.168.1.201",
+        "no": "192.168.1.201",
+        "es": "192.168.1.201",
+        "da": "192.168.1.201",
+        "pl": "192.168.1.201"
+      }
     },
     {
       "id": "polling_interval",
@@ -110,16 +121,60 @@
     {
       "id": "solar_latitude",
       "type": "number",
-      "label": { "en": "Solar latitude" },
-      "hint": { "en": "Optional. Fallback when Homey location is unavailable. Example: -23.5505" },
+      "label": {
+        "en": "Solar latitude",
+        "nl": "Breedtegraad zon",
+        "de": "Breitengrad (Sonne)",
+        "fr": "Latitude solaire",
+        "it": "Latitudine solare",
+        "sv": "Latitud för sol",
+        "no": "Breddegrad for sol",
+        "es": "Latitud solar",
+        "da": "Breddegrad for sol",
+        "pl": "Szerokość geograficzna (słońce)"
+      },
+      "hint": {
+        "en": "Optional. Fallback when Homey location is unavailable. Example: -23.5505",
+        "nl": "Optioneel. Reserve als de locatie van Homey niet beschikbaar is. Voorbeeld: 52.3676",
+        "de": "Optional. Ersatz, wenn der Homey-Standort nicht verfügbar ist. Beispiel: 52.5200",
+        "fr": "Facultatif. Utilisé si la position de Homey n'est pas disponible. Exemple : 48.8566",
+        "it": "Facoltativo. Usato se la posizione di Homey non è disponibile. Esempio: 41.9028",
+        "sv": "Valfritt. Reserv när Homeys plats inte är tillgänglig. Exempel: 59.3293",
+        "no": "Valgfritt. Reserve når Homeys posisjon ikke er tilgjengelig. Eksempel: 59.9139",
+        "es": "Opcional. Se usa si la ubicación de Homey no está disponible. Ejemplo: 40.4168",
+        "da": "Valgfrit. Reserve, når Homeys placering ikke er tilgængelig. Eksempel: 55.6761",
+        "pl": "Opcjonalne. Używane, gdy lokalizacja Homey jest niedostępna. Przykład: 52.2297"
+      },
       "min": -90,
       "max": 90
     },
     {
       "id": "solar_longitude",
       "type": "number",
-      "label": { "en": "Solar longitude" },
-      "hint": { "en": "Optional. Fallback when Homey location is unavailable. Example: -46.6333" },
+      "label": {
+        "en": "Solar longitude",
+        "nl": "Lengtegraad zon",
+        "de": "Längengrad (Sonne)",
+        "fr": "Longitude solaire",
+        "it": "Longitudine solare",
+        "sv": "Longitud för sol",
+        "no": "Lengdegrad for sol",
+        "es": "Longitud solar",
+        "da": "Længdegrad for sol",
+        "pl": "Długość geograficzna (słońce)"
+      },
+      "hint": {
+        "en": "Optional. Fallback when Homey location is unavailable. Example: -46.6333",
+        "nl": "Optioneel. Reserve als de locatie van Homey niet beschikbaar is. Voorbeeld: 4.9041",
+        "de": "Optional. Ersatz, wenn der Homey-Standort nicht verfügbar ist. Beispiel: 13.4050",
+        "fr": "Facultatif. Utilisé si la position de Homey n'est pas disponible. Exemple : 2.3522",
+        "it": "Facoltativo. Usato se la posizione di Homey non è disponibile. Esempio: 12.4964",
+        "sv": "Valfritt. Reserv när Homeys plats inte är tillgänglig. Exempel: 18.0686",
+        "no": "Valgfritt. Reserve når Homeys posisjon ikke er tilgjengelig. Eksempel: 10.7522",
+        "es": "Opcional. Se usa si la ubicación de Homey no está disponible. Ejemplo: -3.7038",
+        "da": "Valgfrit. Reserve, når Homeys placering ikke er tilgængelig. Eksempel: 12.5683",
+        "pl": "Opcjonalne. Używane, gdy lokalizacja Homey jest niedostępna. Przykład: 21.0122"
+      },
       "min": -180,
       "max": 180
     },
@@ -184,43 +239,186 @@
     {
       "id": "showPvDetail",
       "type": "checkbox",
-      "label": { "en": "Show per-panel voltage/current detail" },
-      "hint": { "en": "Uncheck to remove the per-panel Voltage/Current tiles — Panel {n} Power already shows what each panel produces. Takes effect immediately, no re-pairing needed." },
+      "label": {
+        "en": "Show per-panel voltage/current detail",
+        "nl": "Spanning/stroom per paneel tonen",
+        "de": "Spannung/Strom pro Panel anzeigen",
+        "fr": "Afficher tension/courant par panneau",
+        "it": "Mostra tensione/corrente per pannello",
+        "sv": "Visa spänning/ström per panel",
+        "no": "Vis spenning/strøm per panel",
+        "es": "Mostrar tensión/corriente por panel",
+        "da": "Vis spænding/strøm pr. panel",
+        "pl": "Pokaż napięcie/prąd każdego panelu"
+      },
+      "hint": {
+        "en": "Uncheck to remove the per-panel Voltage/Current tiles — Panel {n} Power already shows what each panel produces. Takes effect immediately, no re-pairing needed.",
+        "nl": "Vink uit om de tegels Spanning/Stroom per paneel te verwijderen — Paneel {n} Vermogen toont al wat elk paneel produceert. Werkt direct, opnieuw koppelen is niet nodig.",
+        "de": "Deaktivieren, um die Kacheln Spannung/Strom pro Panel zu entfernen — Panel {n} Leistung zeigt bereits, was jedes Panel erzeugt. Wirkt sofort, kein erneutes Koppeln nötig.",
+        "fr": "Décochez pour retirer les tuiles Tension/Courant par panneau — Panneau {n} Puissance montre déjà ce que produit chaque panneau. Effet immédiat, sans réappairage.",
+        "it": "Deseleziona per rimuovere i riquadri Tensione/Corrente per pannello — Pannello {n} Potenza mostra già quanto produce ogni pannello. Effetto immediato, senza riassociare.",
+        "sv": "Avmarkera för att ta bort rutorna Spänning/Ström per panel — Panel {n} Effekt visar redan vad varje panel producerar. Gäller direkt, ingen ny parkoppling behövs.",
+        "no": "Fjern haken for å fjerne flisene Spenning/Strøm per panel — Panel {n} Effekt viser allerede hva hvert panel produserer. Virker straks, ingen ny paring nødvendig.",
+        "es": "Desmarca para quitar los recuadros Tensión/Corriente por panel — Panel {n} Potencia ya muestra lo que produce cada panel. Efecto inmediato, sin volver a emparejar.",
+        "da": "Fjern fluebenet for at fjerne felterne Spænding/Strøm pr. panel — Panel {n} Effekt viser allerede, hvad hvert panel producerer. Virker straks, ingen ny parring nødvendig.",
+        "pl": "Odznacz, aby usunąć kafelki Napięcie/Prąd każdego panelu — Panel {n} Moc już pokazuje, ile produkuje każdy panel. Działa od razu, bez ponownego parowania."
+      },
       "value": true
     },
     {
       "id": "showPvEnergy",
       "type": "checkbox",
-      "label": { "en": "Show per-panel daily energy" },
-      "hint": { "en": "Adds a Panel {n} Daily Energy (kWh) tile per panel, reset at midnight like Daily Energy. Its Insights history shows each panel's yield per day, to compare panels. Takes effect immediately, no re-pairing needed." },
+      "label": {
+        "en": "Show per-panel daily energy",
+        "nl": "Dagelijkse energie per paneel tonen",
+        "de": "Tagesenergie pro Panel anzeigen",
+        "fr": "Afficher l'énergie journalière par panneau",
+        "it": "Mostra energia giornaliera per pannello",
+        "sv": "Visa daglig energi per panel",
+        "no": "Vis daglig energi per panel",
+        "es": "Mostrar energía diaria por panel",
+        "da": "Vis daglig energi pr. panel",
+        "pl": "Pokaż dzienną energię każdego panelu"
+      },
+      "hint": {
+        "en": "Adds a Panel {n} Daily Energy (kWh) tile per panel, reset at midnight like Daily Energy. Its Insights history shows each panel's yield per day, to compare panels. Takes effect immediately, no re-pairing needed.",
+        "nl": "Voegt per paneel een tegel Paneel {n} Dagelijkse Energie (kWh) toe, om middernacht op 0 gezet zoals Dagelijkse Energie. De Insights-geschiedenis toont de opbrengst per paneel per dag, om panelen te vergelijken. Werkt direct, opnieuw koppelen is niet nodig.",
+        "de": "Fügt pro Panel eine Kachel Panel {n} Tagesenergie (kWh) hinzu, die wie Tagesenergie um Mitternacht zurückgesetzt wird. Der Insights-Verlauf zeigt den Tagesertrag jedes Panels, um Panels zu vergleichen. Wirkt sofort, kein erneutes Koppeln nötig.",
+        "fr": "Ajoute une tuile Panneau {n} Énergie Journalière (kWh) par panneau, remise à zéro à minuit comme Énergie Journalière. Son historique Insights montre le rendement de chaque panneau par jour, pour comparer les panneaux. Effet immédiat, sans réappairage.",
+        "it": "Aggiunge per ogni pannello un riquadro Pannello {n} Energia Giornaliera (kWh), azzerato a mezzanotte come Energia Giornaliera. La cronologia Insights mostra la resa giornaliera di ogni pannello, per confrontarli. Effetto immediato, senza riassociare.",
+        "sv": "Lägger till en ruta Panel {n} Daglig Energi (kWh) per panel, nollställd vid midnatt som Daglig Energi. Insights-historiken visar varje panels avkastning per dag, för att jämföra paneler. Gäller direkt, ingen ny parkoppling behövs.",
+        "no": "Legger til en flis Panel {n} Daglig Energi (kWh) per panel, nullstilt ved midnatt som Daglig Energi. Insights-historikken viser hvert panels produksjon per dag, for å sammenligne paneler. Virker straks, ingen ny paring nødvendig.",
+        "es": "Añade un recuadro Panel {n} Energía Diaria (kWh) por panel, que se pone a 0 a medianoche como Energía Diaria. Su historial en Insights muestra el rendimiento diario de cada panel, para compararlos. Efecto inmediato, sin volver a emparejar.",
+        "da": "Tilføjer et felt Panel {n} Daglig Energi (kWh) pr. panel, nulstillet ved midnat som Daglig Energi. Insights-historikken viser hvert panels udbytte pr. dag, så panelerne kan sammenlignes. Virker straks, ingen ny parring nødvendig.",
+        "pl": "Dodaje dla każdego panelu kafelek Panel {n} Dzienna Energia (kWh), zerowany o północy jak Dzienna Energia. Historia w Insights pokazuje dzienny uzysk każdego panelu, aby je porównać. Działa od razu, bez ponownego parowania."
+      },
       "value": false
     },
     {
       "id": "showAcDetail",
       "type": "checkbox",
-      "label": { "en": "Show AC connection voltage/current detail" },
-      "hint": { "en": "Uncheck to remove the inverter's AC connection Voltage/Current tiles — Current Power already shows what matters day to day. Takes effect immediately, no re-pairing needed." },
+      "label": {
+        "en": "Show AC connection voltage/current detail",
+        "nl": "AC-spanning/stroom tonen",
+        "de": "AC-Spannung/-Strom anzeigen",
+        "fr": "Afficher tension/courant AC",
+        "it": "Mostra tensione/corrente CA",
+        "sv": "Visa AC-spänning/ström",
+        "no": "Vis AC-spenning/strøm",
+        "es": "Mostrar tensión/corriente CA",
+        "da": "Vis AC-spænding/strøm",
+        "pl": "Pokaż napięcie/prąd AC"
+      },
+      "hint": {
+        "en": "Uncheck to remove the inverter's AC connection Voltage/Current tiles — Current Power already shows what matters day to day. Takes effect immediately, no re-pairing needed.",
+        "nl": "Vink uit om de tegels AC-Spanning/AC-Stroom van de omvormer te verwijderen — Huidig Vermogen toont al wat dagelijks telt. Werkt direct, opnieuw koppelen is niet nodig.",
+        "de": "Deaktivieren, um die Kacheln AC-Spannung/AC-Strom des Wechselrichters zu entfernen — Aktuelle Leistung zeigt bereits, was im Alltag zählt. Wirkt sofort, kein erneutes Koppeln nötig.",
+        "fr": "Décochez pour retirer les tuiles Tension AC/Courant AC de l'onduleur — Puissance Actuelle montre déjà l'essentiel au quotidien. Effet immédiat, sans réappairage.",
+        "it": "Deseleziona per rimuovere i riquadri Tensione CA/Corrente CA dell'inverter — Potenza Attuale mostra già ciò che conta ogni giorno. Effetto immediato, senza riassociare.",
+        "sv": "Avmarkera för att ta bort växelriktarens rutor AC-Spänning/AC-Ström — Aktuell Effekt visar redan det som spelar roll i vardagen. Gäller direkt, ingen ny parkoppling behövs.",
+        "no": "Fjern haken for å fjerne vekselretterens fliser AC-Spenning/AC-Strøm — Aktuell Effekt viser allerede det som betyr noe til daglig. Virker straks, ingen ny paring nødvendig.",
+        "es": "Desmarca para quitar los recuadros Tensión CA/Corriente CA del inversor — Potencia Actual ya muestra lo importante en el día a día. Efecto inmediato, sin volver a emparejar.",
+        "da": "Fjern fluebenet for at fjerne vekselretterens felter AC-Spænding/AC-Strøm — Aktuel Effekt viser allerede det, der betyder noget i hverdagen. Virker straks, ingen ny parring nødvendig.",
+        "pl": "Odznacz, aby usunąć kafelki Napięcie AC/Prąd AC falownika — Aktualna Moc już pokazuje to, co ważne na co dzień. Działa od razu, bez ponownego parowania."
+      },
       "value": true
     },
     {
       "id": "nominal_power",
       "type": "number",
-      "label": { "en": "Nominal power (W)" },
-      "hint": { "en": "Total inverter AC rating, e.g. 1600 for one HMS-1600. When set, adds a Power Ratio (%) tile: current power ÷ nominal power — e.g. for Flows like \"production below 10%\". 0 = off. Takes effect immediately, no re-pairing needed." },
-      "value": 0, "min": 0, "max": 100000, "units": { "en": "W" }
+      "label": {
+        "en": "Nominal power (W)",
+        "nl": "Nominaal vermogen (W)",
+        "de": "Nennleistung (W)",
+        "fr": "Puissance nominale (W)",
+        "it": "Potenza nominale (W)",
+        "sv": "Nominell effekt (W)",
+        "no": "Nominell effekt (W)",
+        "es": "Potencia nominal (W)",
+        "da": "Nominel effekt (W)",
+        "pl": "Moc znamionowa (W)"
+      },
+      "hint": {
+        "en": "Total inverter AC rating, e.g. 1600 for one HMS-1600. When set, adds a Power Ratio (%) tile: current power ÷ nominal power — e.g. for Flows like \"production below 10%\". 0 = off. Takes effect immediately, no re-pairing needed.",
+        "nl": "Totaal AC-vermogen van de omvormers, bijv. 1600 voor één HMS-1600. Indien ingesteld, komt er een tegel Vermogensratio (%) bij: huidig vermogen ÷ nominaal vermogen — bijv. voor Flows als \"productie onder 10%\". 0 = uit. Werkt direct, opnieuw koppelen is niet nodig.",
+        "de": "Gesamte AC-Nennleistung der Wechselrichter, z. B. 1600 für einen HMS-1600. Wenn gesetzt, kommt eine Kachel Leistungsanteil (%) hinzu: aktuelle Leistung ÷ Nennleistung — z. B. für Flows wie \"Produktion unter 10%\". 0 = aus. Wirkt sofort, kein erneutes Koppeln nötig.",
+        "fr": "Puissance AC totale des onduleurs, p. ex. 1600 pour un HMS-1600. Si renseignée, ajoute une tuile Taux de Puissance (%) : puissance actuelle ÷ puissance nominale — p. ex. pour des Flows comme \"production sous 10%\". 0 = désactivé. Effet immédiat, sans réappairage.",
+        "it": "Potenza CA totale degli inverter, ad es. 1600 per un HMS-1600. Se impostata, aggiunge un riquadro Rapporto di Potenza (%): potenza attuale ÷ potenza nominale — ad es. per Flow come \"produzione sotto il 10%\". 0 = disattivato. Effetto immediato, senza riassociare.",
+        "sv": "Växelriktarnas totala AC-effekt, t.ex. 1600 för en HMS-1600. När den är angiven läggs en ruta Effektandel (%) till: aktuell effekt ÷ nominell effekt — t.ex. för Flows som \"produktion under 10%\". 0 = av. Gäller direkt, ingen ny parkoppling behövs.",
+        "no": "Vekselretternes totale AC-effekt, f.eks. 1600 for én HMS-1600. Når den er satt, legges det til en flis Effektandel (%): aktuell effekt ÷ nominell effekt — f.eks. for Flows som \"produksjon under 10%\". 0 = av. Virker straks, ingen ny paring nødvendig.",
+        "es": "Potencia CA total de los inversores, p. ej. 1600 para un HMS-1600. Si se indica, añade un recuadro Ratio de Potencia (%): potencia actual ÷ potencia nominal — p. ej. para Flows como \"producción por debajo del 10%\". 0 = desactivado. Efecto inmediato, sin volver a emparejar.",
+        "da": "Vekselretternes samlede AC-effekt, f.eks. 1600 for én HMS-1600. Når den er angivet, tilføjes et felt Effektandel (%): aktuel effekt ÷ nominel effekt — f.eks. til Flows som \"produktion under 10%\". 0 = fra. Virker straks, ingen ny parring nødvendig.",
+        "pl": "Łączna moc AC falowników, np. 1600 dla jednego HMS-1600. Gdy ustawiona, dodaje kafelek Współczynnik Mocy (%): aktualna moc ÷ moc znamionowa — np. do Flows typu \"produkcja poniżej 10%\". 0 = wyłączone. Działa od razu, bez ponownego parowania."
+      },
+      "value": 0, "min": 0, "max": 100000, "units": {
+        "en": "W",
+        "nl": "W",
+        "de": "W",
+        "fr": "W",
+        "it": "W",
+        "sv": "W",
+        "no": "W",
+        "es": "W",
+        "da": "W",
+        "pl": "W"
+      }
     },
     {
       "id": "reset_daily_midnight",
       "type": "checkbox",
-      "label": { "en": "Reset Daily Energy at midnight" },
-      "hint": { "en": "The DTU only resets its daily counter when production starts in the morning, so until then Daily Energy keeps showing yesterday's total. When checked, Daily Energy goes to 0 at midnight (Homey's time zone) and stays 0 until the panels produce. Uncheck to always show the DTU's own value. Lifetime Energy and Homey Energy are not affected." },
+      "label": {
+        "en": "Reset Daily Energy at midnight",
+        "nl": "Dagelijkse Energie om middernacht op 0 zetten",
+        "de": "Tagesenergie um Mitternacht zurücksetzen",
+        "fr": "Remettre l'Énergie Journalière à zéro à minuit",
+        "it": "Azzera Energia Giornaliera a mezzanotte",
+        "sv": "Nollställ Daglig Energi vid midnatt",
+        "no": "Nullstill Daglig Energi ved midnatt",
+        "es": "Poner Energía Diaria a 0 a medianoche",
+        "da": "Nulstil Daglig Energi ved midnat",
+        "pl": "Zeruj Dzienną Energię o północy"
+      },
+      "hint": {
+        "en": "The DTU only resets its daily counter when production starts in the morning, so until then Daily Energy keeps showing yesterday's total. When checked, Daily Energy goes to 0 at midnight (Homey's time zone) and stays 0 until the panels produce. Uncheck to always show the DTU's own value. Lifetime Energy and Homey Energy are not affected.",
+        "nl": "De DTU zet zijn dagteller pas op 0 als de productie 's ochtends begint, dus tot dan toont Dagelijkse Energie het totaal van gisteren. Indien aangevinkt gaat Dagelijkse Energie om middernacht (tijdzone van Homey) naar 0 en blijft 0 tot de panelen produceren. Vink uit om altijd de waarde van de DTU te tonen. Totale Energie en Homey Energy worden niet beïnvloed.",
+        "de": "Der DTU setzt seinen Tageszähler erst zurück, wenn morgens die Produktion beginnt, bis dahin zeigt Tagesenergie also den gestrigen Wert. Wenn aktiviert, geht Tagesenergie um Mitternacht (Zeitzone von Homey) auf 0 und bleibt 0, bis die Panels produzieren. Deaktivieren, um immer den Wert des DTU anzuzeigen. Gesamtenergie und Homey Energy sind nicht betroffen.",
+        "fr": "Le DTU ne remet son compteur journalier à zéro que lorsque la production démarre le matin ; d'ici là, Énergie Journalière affiche le total de la veille. Si coché, Énergie Journalière passe à 0 à minuit (fuseau horaire de Homey) et reste à 0 jusqu'à ce que les panneaux produisent. Décochez pour toujours afficher la valeur du DTU. Énergie Totale et Homey Energy ne sont pas affectées.",
+        "it": "Il DTU azzera il contatore giornaliero solo quando la produzione inizia al mattino, quindi fino ad allora Energia Giornaliera mostra il totale di ieri. Se selezionato, Energia Giornaliera va a 0 a mezzanotte (fuso orario di Homey) e resta 0 finché i pannelli non producono. Deseleziona per mostrare sempre il valore del DTU. Energia Totale e Homey Energy non sono interessate.",
+        "sv": "DTU:n nollställer sin dagräknare först när produktionen startar på morgonen, så fram till dess visar Daglig Energi gårdagens totalvärde. När rutan är markerad går Daglig Energi till 0 vid midnatt (Homeys tidszon) och stannar på 0 tills panelerna producerar. Avmarkera för att alltid visa DTU:ns eget värde. Total Energi och Homey Energy påverkas inte.",
+        "no": "DTU-en nullstiller dagtelleren først når produksjonen starter om morgenen, så frem til da viser Daglig Energi gårsdagens total. Når den er avhuket, går Daglig Energi til 0 ved midnatt (Homeys tidssone) og blir på 0 til panelene produserer. Fjern haken for alltid å vise DTU-ens egen verdi. Total Energi og Homey Energy påvirkes ikke.",
+        "es": "El DTU solo pone a 0 su contador diario cuando empieza la producción por la mañana, así que hasta entonces Energía Diaria muestra el total de ayer. Si está marcado, Energía Diaria pasa a 0 a medianoche (zona horaria de Homey) y se queda en 0 hasta que los paneles producen. Desmarca para mostrar siempre el valor del DTU. Energía Total y Homey Energy no se ven afectadas.",
+        "da": "DTU'en nulstiller først sin dagtæller, når produktionen starter om morgenen, så indtil da viser Daglig Energi gårsdagens total. Når den er markeret, går Daglig Energi til 0 ved midnat (Homeys tidszone) og bliver på 0, indtil panelerne producerer. Fjern fluebenet for altid at vise DTU'ens egen værdi. Total Energi og Homey Energy påvirkes ikke.",
+        "pl": "DTU zeruje dzienny licznik dopiero, gdy rano zaczyna się produkcja, więc do tego czasu Dzienna Energia pokazuje wczorajszą sumę. Gdy zaznaczone, Dzienna Energia spada do 0 o północy (strefa czasowa Homey) i pozostaje 0, dopóki panele nie zaczną produkować. Odznacz, aby zawsze pokazywać wartość z DTU. Nie wpływa na Łączną Energię ani Homey Energy."
+      },
       "value": true
     },
     {
       "id": "debugLog",
       "type": "checkbox",
-      "label": { "en": "Debug logging (for diagnostic reports)" },
-      "hint": { "en": "Only when asked for a diagnostic report. Logs every poll and each request to this DTU (never the Wi-Fi password or encryption keys). Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes." },
+      "label": {
+        "en": "Debug logging (for diagnostic reports)",
+        "nl": "Debuglogboek (voor diagnoserapporten)",
+        "de": "Debug-Protokoll (für Diagnoseberichte)",
+        "fr": "Journal de débogage (pour rapports de diagnostic)",
+        "it": "Log di debug (per report diagnostici)",
+        "sv": "Felsökningslogg (för diagnosrapporter)",
+        "no": "Feilsøkingslogg (for diagnoserapporter)",
+        "es": "Registro de depuración (para informes de diagnóstico)",
+        "da": "Fejlfindingslog (til diagnoserapporter)",
+        "pl": "Logowanie debugowania (do raportów diagnostycznych)"
+      },
+      "hint": {
+        "en": "Only when asked for a diagnostic report. Logs every poll and each request to this DTU (never the Wi-Fi password or encryption keys). Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes.",
+        "nl": "Alleen als om een diagnoserapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan deze DTU (nooit het wifi-wachtwoord of de encryptiesleutels). Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnoserapport (Homey-app → Apps → deze app → Diagnoserapport versturen). Schakelt zichzelf na 60 minuten uit.",
+        "de": "Nur wenn ein Diagnosebericht angefordert wurde. Protokolliert jede Abfrage und jede Anfrage an diesen DTU (nie das WLAN-Passwort oder die Schlüssel). Einschalten, warten bis das Problem auftritt, dann einen Diagnosebericht senden (Homey-App → Apps → diese App → Diagnosebericht senden). Schaltet sich nach 60 Minuten selbst aus.",
+        "fr": "Uniquement si un rapport de diagnostic est demandé. Journalise chaque interrogation et chaque requête vers ce DTU (jamais le mot de passe Wi-Fi ni les clés de chiffrement). Activez-le, attendez que le problème se produise, puis envoyez un rapport de diagnostic (app Homey → Apps → cette app → Envoyer un rapport de diagnostic). Se désactive après 60 minutes.",
+        "it": "Solo se viene richiesto un report diagnostico. Registra ogni lettura e ogni richiesta a questo DTU (mai la password Wi-Fi o le chiavi di crittografia). Attivalo, attendi che si verifichi il problema, poi invia un report diagnostico (app Homey → App → questa app → Invia report diagnostico). Si disattiva da solo dopo 60 minuti.",
+        "sv": "Endast när en diagnosrapport efterfrågas. Loggar varje avläsning och varje förfrågan till denna DTU (aldrig Wi-Fi-lösenordet eller krypteringsnycklarna). Slå på, vänta tills problemet uppstår och skicka sedan en diagnosrapport (Homey-appen → Appar → denna app → Skicka diagnosrapport). Stänger av sig själv efter 60 minuter.",
+        "no": "Bare når du blir bedt om en diagnoserapport. Logger hver avlesning og hver forespørsel til denne DTU-en (aldri Wi-Fi-passordet eller krypteringsnøklene). Slå den på, vent til problemet oppstår, og send så en diagnoserapport (Homey-appen → Apper → denne appen → Send diagnoserapport). Slår seg av etter 60 minutter.",
+        "es": "Solo cuando se pida un informe de diagnóstico. Registra cada lectura y cada petición a este DTU (nunca la contraseña Wi-Fi ni las claves de cifrado). Actívalo, espera a que ocurra el problema y envía un informe de diagnóstico (app Homey → Apps → esta app → Enviar informe de diagnóstico). Se desactiva solo tras 60 minutos.",
+        "da": "Kun når der bedes om en diagnoserapport. Logger hver aflæsning og hver forespørgsel til denne DTU (aldrig Wi-Fi-adgangskoden eller krypteringsnøglerne). Slå den til, vent til problemet opstår, og send derefter en diagnoserapport (Homey-appen → Apps → denne app → Send diagnoserapport). Slår sig selv fra efter 60 minutter.",
+        "pl": "Tylko na prośbę o raport diagnostyczny. Zapisuje każdy odczyt i każde zapytanie do tego DTU (nigdy hasła Wi-Fi ani kluczy szyfrowania). Włącz, poczekaj, aż wystąpi problem, a potem wyślij raport diagnostyczny (aplikacja Homey → Aplikacje → ta aplikacja → Wyślij raport diagnostyczny). Wyłącza się samo po 60 minutach."
+      },
       "value": false
     },
     {
@@ -388,13 +586,35 @@
     {
       "id": "wifi_ssid",
       "type": "label",
-      "label": { "en": "Wi-Fi SSID" },
+      "label": {
+        "en": "Wi-Fi SSID",
+        "nl": "Wifi-SSID",
+        "de": "WLAN-SSID",
+        "fr": "SSID Wi-Fi",
+        "it": "SSID Wi-Fi",
+        "sv": "Wi-Fi-SSID",
+        "no": "Wi-Fi-SSID",
+        "es": "SSID Wi-Fi",
+        "da": "Wi-Fi-SSID",
+        "pl": "SSID Wi-Fi"
+      },
       "value": "—"
     },
     {
       "id": "dtu_ap_ssid",
       "type": "label",
-      "label": { "en": "DTU AP SSID" },
+      "label": {
+        "en": "DTU AP SSID",
+        "nl": "SSID DTU-toegangspunt",
+        "de": "SSID DTU-Access-Point",
+        "fr": "SSID point d'accès DTU",
+        "it": "SSID access point DTU",
+        "sv": "SSID DTU-åtkomstpunkt",
+        "no": "SSID DTU-tilgangspunkt",
+        "es": "SSID punto de acceso DTU",
+        "da": "SSID DTU-adgangspunkt",
+        "pl": "SSID punktu dostępu DTU"
+      },
       "value": "—"
     },
     {

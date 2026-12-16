@@ -13,7 +13,16 @@
     "pl": "Panel przestał produkować"
   },
   "hint": {
-    "en": "Triggered when one panel stays below 5 W for 30 minutes while the other panels on this DTU produce (so clouds, dawn and dusk don't count). Fires once, then again only after that panel has produced again. A panel in permanent shade can trigger it too."
+    "en": "Triggered when one panel stays below 5 W for 30 minutes while the other panels on this DTU produce (so clouds, dawn and dusk don't count). Fires once, then again only after that panel has produced again. A panel in permanent shade can trigger it too.",
+    "nl": "Wordt geactiveerd wanneer één paneel 30 minuten onder 5 W blijft terwijl de andere panelen op deze DTU produceren (wolken, ochtend- en avondschemering tellen dus niet). Gaat één keer af, en pas opnieuw nadat dat paneel weer heeft geproduceerd. Een paneel dat altijd in de schaduw ligt, kan dit ook activeren.",
+    "de": "Wird ausgelöst, wenn ein Panel 30 Minuten lang unter 5 W bleibt, während die anderen Panels an diesem DTU produzieren (Wolken, Morgen- und Abenddämmerung zählen also nicht). Löst einmal aus und erst wieder, nachdem dieses Panel erneut produziert hat. Ein dauerhaft verschattetes Panel kann es ebenfalls auslösen.",
+    "fr": "Déclenché quand un panneau reste sous 5 W pendant 30 minutes alors que les autres panneaux de ce DTU produisent (les nuages, l'aube et le crépuscule ne comptent donc pas). Se déclenche une fois, puis seulement après que ce panneau a de nouveau produit. Un panneau toujours à l'ombre peut aussi le déclencher.",
+    "it": "Attivato quando un pannello resta sotto i 5 W per 30 minuti mentre gli altri pannelli di questo DTU producono (nuvole, alba e tramonto quindi non contano). Scatta una volta, e di nuovo solo dopo che quel pannello ha prodotto di nuovo. Anche un pannello sempre in ombra può attivarlo.",
+    "sv": "Utlöses när en panel ligger under 5 W i 30 minuter medan de andra panelerna på denna DTU producerar (moln, gryning och skymning räknas alltså inte). Utlöses en gång, och igen först efter att panelen har producerat igen. En panel i permanent skugga kan också utlösa den.",
+    "no": "Utløses når ett panel holder seg under 5 W i 30 minutter mens de andre panelene på denne DTU-en produserer (skyer, morgen- og kveldsskumring teller altså ikke). Utløses én gang, og igjen først etter at panelet har produsert igjen. Et panel i permanent skygge kan også utløse den.",
+    "es": "Se activa cuando un panel se mantiene por debajo de 5 W durante 30 minutos mientras los demás paneles de este DTU producen (así que nubes, amanecer y atardecer no cuentan). Se activa una vez, y de nuevo solo después de que ese panel haya vuelto a producir. Un panel siempre a la sombra también puede activarlo.",
+    "da": "Udløses når ét panel holder sig under 5 W i 30 minutter, mens de andre paneler på denne DTU producerer (skyer, morgen- og aftenskumring tæller altså ikke). Udløses én gang, og igen først når panelet har produceret igen. Et panel i permanent skygge kan også udløse den.",
+    "pl": "Uruchamiany, gdy jeden panel pozostaje poniżej 5 W przez 30 minut, podczas gdy pozostałe panele tego DTU produkują (chmury, świt i zmierzch więc się nie liczą). Uruchamia się raz, a ponownie dopiero gdy ten panel znów zacznie produkować. Panel stale zacieniony również może go uruchomić."
   },
   "args": [
     {
@@ -26,7 +35,18 @@
     {
       "name": "panel",
       "type": "number",
-      "title": { "en": "Panel number", "nl": "Paneelnummer" },
+      "title": {
+        "en": "Panel number",
+        "nl": "Paneelnummer",
+        "de": "Panelnummer",
+        "fr": "Numéro du panneau",
+        "it": "Numero del pannello",
+        "sv": "Panelnummer",
+        "no": "Panelnummer",
+        "es": "Número de panel",
+        "da": "Panelnummer",
+        "pl": "Numer panelu"
+      },
       "example": 3
     }
   ]

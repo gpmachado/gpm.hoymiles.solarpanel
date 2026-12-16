@@ -12,7 +12,18 @@
     "da": "Effektandel",
     "pl": "Współczynnik Mocy"
   },
-  "units": { "en": "%" },
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "de": "%",
+    "fr": "%",
+    "it": "%",
+    "sv": "%",
+    "no": "%",
+    "es": "%",
+    "da": "%",
+    "pl": "%"
+  },
   "decimals": 0,
   "min": 0,
   "getable": true,
