@@ -1,4 +1,7 @@
 {
+  "1.1.38": {
+    "en": "The Fault / Alarm Detail tile is renamed Warnings Today, which is what it has shown since 1.1.35 (the DTU only sends a daily warning count). The Fault/alarm detected, Fault/alarm is active and Fault is Flow cards are retired: they can no longer fire, as the DTU sends no fault codes. Existing Flows keep working, but the cards are hidden from the card list. Encrypted DTUs (DTU-Pro-S): if the encryption setting is found switched off after an app restart, it is turned back on right away instead of after hours without data. Device settings and Flow card hints are now translated into all app languages."
+  },
   "1.1.37": {
     "en": "Fixed Lifetime Energy dropping and coming back on DTUs with many panels, which Homey Energy counted as extra solar production: a frozen lower panel total sent around dusk is no longer accepted. With several inverters, Inverter Temperature shows the hottest one instead of jumping. New device setting Show per-panel daily energy (off by default): adds a Panel Daily Energy tile per panel, reset at midnight. Its Insights history shows each panel's daily yield, to compare panels. Hybrid inverters: hybrids such as the HYT-10.0HV can now be added, get a Daily Energy tile, and Lifetime Energy is added up by the app from the day the device is added (the inverter only sends a daily counter). The solar production Flow cards now also work for hybrids."
   },

@@ -319,7 +319,7 @@ _WARNING_COUNT = {
     "no": ("1 advarsel i dag", "{n} advarsler i dag"),
     "es": ("1 aviso hoy", "{n} avisos hoy"),
     "da": ("1 advarsel i dag", "{n} advarsler i dag"),
-    "pl": ("Ostrzeżenia dziś: 1", "Ostrzeżenia dziś: {n}"),
+    "pl": ("1 ostrzeżenie dziś", "Ostrzeżenia dziś: {n}"),
 }
 
 

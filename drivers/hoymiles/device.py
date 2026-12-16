@@ -12,6 +12,7 @@ from astral.sun import sun
 
 from app.drivers.hoymiles.driver import (
     capability_title, _ASSETS, _build_capabilities, _build_capabilities_options,
+    _is_encrypted,
 )
 from app.lib import debug
 from app.lib.fault_codes import describe_warning_count as _describe_warnings
@@ -574,7 +575,16 @@ class HoymilesDevice(Device):
                     await self.set_settings({"panel_count": pv_num})
                 if app_info.dtu_info:
                     di = app_info.dtu_info
-                    if di.enc_rand:
+                    if (di.dfs and _is_encrypted(di.dfs) and di.enc_rand
+                            and not self.get_setting("is_encrypted")):
+                        # Seen after app restarts on a Self-Hosted Server (#19):
+                        # the encryption checkbox comes back off while the DTU is
+                        # encrypted. Turn it back on now instead of after hours
+                        # of "no data". set_settings() doesn't fire on_settings.
+                        self.log("Encrypted DTU but encryption setting was off — turning it back on")
+                        await self.set_settings({"is_encrypted": True, "enc_rand": di.enc_rand.hex()})
+                        await self._build_dtu()
+                    elif di.enc_rand:
                         new_hex = di.enc_rand.hex()
                         if new_hex != (self.get_setting("enc_rand") or ""):
                             await self.set_settings({"enc_rand": new_hex})

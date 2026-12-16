@@ -4,13 +4,26 @@
     "en": "Fault/alarm !{{is|isn't}} active",
     "nl": "Storing/alarm !{{is|is niet}} actief",
     "de": "Störung/Alarm !{{ist|ist nicht}} aktiv",
-    "fr": "Défaut/alarme !{{est|n'est pas}} actif",
+    "fr": "Défaut/alarme !{{en cours|pas en cours}}",
     "it": "Guasto/allarme !{{è|non è}} attivo",
     "sv": "Fel/larm !{{är|är inte}} aktivt",
     "no": "Feil/alarm !{{er|er ikke}} aktiv",
-    "es": "Fallo/alarma !{{está|no está}} activo",
+    "es": "Fallo/alarma !{{en curso|no en curso}}",
     "da": "Fejl/alarm !{{er|er ikke}} aktiv",
-    "pl": "Usterka/alarm !{{jest|nie jest}} aktywna"
+    "pl": "Usterka/alarm !{{występuje|nie występuje}}"
+  },
+  "deprecated": true,
+  "hint": {
+    "en": "No longer used: the DTU doesn't report active faults (its number is only today's warning count), so no fault is ever active.",
+    "nl": "Niet meer in gebruik: de DTU meldt geen actieve storingen (het getal is alleen het aantal waarschuwingen van vandaag), dus er is nooit een storing actief.",
+    "de": "Nicht mehr verwendet: Der DTU meldet keine aktiven Störungen (die Zahl ist nur die Anzahl der heutigen Warnungen), daher ist nie eine Störung aktiv.",
+    "fr": "N'est plus utilisée : le DTU ne signale pas de défauts actifs (le nombre n'est que le décompte des avertissements du jour), aucun défaut n'est donc jamais en cours.",
+    "it": "Non più utilizzata: il DTU non segnala guasti attivi (il numero è solo il conteggio degli avvisi di oggi), quindi nessun guasto risulta mai attivo.",
+    "sv": "Används inte längre: DTU:n rapporterar inga aktiva fel (talet är bara antalet varningar idag), så inget fel är någonsin aktivt.",
+    "no": "Brukes ikke lenger: DTU-en rapporterer ingen aktive feil (tallet er bare antall advarsler i dag), så ingen feil er noen gang aktiv.",
+    "es": "Ya no se usa: el DTU no informa de fallos activos (el número es solo el recuento de avisos de hoy), así que nunca hay un fallo en curso.",
+    "da": "Bruges ikke længere: DTU'en rapporterer ingen aktive fejl (tallet er kun antallet af advarsler i dag), så ingen fejl er nogensinde aktiv.",
+    "pl": "Nieużywana: DTU nie zgłasza aktywnych usterek (liczba to tylko dzisiejsza liczba ostrzeżeń), więc usterka nigdy nie występuje."
   },
   "args": [
     {

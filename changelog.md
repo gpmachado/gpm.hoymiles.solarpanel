@@ -1,3 +1,10 @@
+v1.1.38
+
+The Fault / Alarm Detail tile is renamed Warnings Today: since 1.1.35 it shows how many warnings the inverter logged today (or OK), because that is all the DTU sends.
+The Fault/alarm detected trigger and the Fault/alarm is active and Fault is ... conditions are retired: the DTU sends no fault codes, so they could no longer fire or be true. Flows that use them keep working; the cards are hidden from the card list and their hints say so.
+Encrypted DTUs (DTU-Pro-S, DTU WLite-S): on some installs (seen on Homey Self-Hosted Server) the encryption setting came back switched off after an app restart, so the DTU sent no data until the no-data recovery turned it back on hours later. The app now checks the DTU's own encryption flag at startup and turns the setting back on right away.
+All device settings, Flow card hints and Flow tokens are now translated into the 10 app languages (before, several were English only).
+
 v1.1.37
 
 Fixed Lifetime Energy dropping and coming back on DTUs with many panels, which Homey Energy counted as extra solar production (up to hundreds of kWh): some DTUs send a frozen, lower panel total for hours around dusk, and 1.1.33 accepted it after 10 minutes as if a microinverter had been replaced. A lower total is now only accepted once it grows again, as a replaced microinverter's does.

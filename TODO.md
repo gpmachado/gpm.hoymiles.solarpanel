@@ -2,6 +2,12 @@
 
 ## Open
 
+### HF-800-1WB (DTU Gen3 integrado) — não suportado, precisa de dados (2026-12-16)
+
+- Issue #13 fechada sem retorno. Para avaliar: saída de `python test_dtu.py <IP>` de uma unidade
+  (porta 10081 aberta? app_info responde? criptografia? real_data com PV?).
+- Se o protocolo local funcionar, cada HF-800-1WB vira um dispositivo separado.
+
 ### Energy meter support (`meter_data`)
 
 - DTU-Pro with a Hoymiles meter (e.g. DTSU666) reports grid power per phase/total, import/export energy,

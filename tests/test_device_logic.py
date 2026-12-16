@@ -996,3 +996,44 @@ hy = Hyb()
 hy._last_lifetime_wh = 50_000
 assert hy.read(hyt(9)) == (50.0, 0.9) and hy.read(hyt(10)) == (50.1, 1.0)
 print("hybrid daily and lifetime checks OK")
+
+
+# ── encryption setting lost after an app restart (#19) ──────────────────────
+class EncDev(D):
+    def __init__(self, encrypted_setting, dfs):
+        super().__init__({"is_encrypted": encrypted_setting, "enc_rand": "", "panel_count": 2}, {})
+        self.saved, self.builds = {}, 0
+        di = types.SimpleNamespace(dfs=dfs, enc_rand=b"\x01\x02", signal_strength=1,
+                             wifi_version="", dtu_sw_version="", dtu_hw_version="")
+        info = types.SimpleNamespace(pv_number=2, dtu_info=di, timestamp=0)
+
+        class Dtu:
+            enc_rand = b""
+            async def async_app_information_data(self):
+                return info
+            async def async_get_config(self):
+                return None
+        self._dtu = Dtu()
+
+    def _note_dtu_clock(self, app_info):
+        pass
+
+    async def set_settings(self, s):
+        self.saved.update(s)
+        self.s.update(s)
+
+    async def _build_dtu(self):
+        self.builds += 1
+
+
+enc_dfs = 1 << drv._IS_ENCRYPTED_BIT
+e = EncDev(False, enc_dfs)
+asyncio.run(e._refresh_info())
+assert e.saved.get("is_encrypted") is True and e.saved["enc_rand"] == "0102" and e.builds == 1, e.saved
+e = EncDev(True, enc_dfs)              # already on: no rebuild
+asyncio.run(e._refresh_info())
+assert "is_encrypted" not in e.saved and e.builds == 0, e.saved
+e = EncDev(False, 0)                   # plain DTU that sends an enc_rand: stays plain
+asyncio.run(e._refresh_info())
+assert "is_encrypted" not in e.saved and e.builds == 0, e.saved
+print("encryption setting restore checks OK")

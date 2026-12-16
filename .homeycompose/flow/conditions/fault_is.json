@@ -24,17 +24,18 @@
     "da": "Fejl !{{er|er ikke}} [[fault]]",
     "pl": "Usterka !{{jest|nie jest}} [[fault]]"
   },
+  "deprecated": true,
   "hint": {
-    "en": "Checks whether a specific fault/alarm is currently active. The suggestion list is filtered to what's possible on the selected device (battery-specific codes are hidden unless the device is set as a hybrid inverter in its settings).",
-    "nl": "Controleert of een bepaalde storing/alarm op dit moment actief is. De suggestielijst toont alleen wat op het gekozen apparaat mogelijk is (batterijcodes zijn verborgen, tenzij het apparaat in de instellingen als hybride omvormer is ingesteld).",
-    "de": "Prüft, ob eine bestimmte Störung/ein bestimmter Alarm gerade aktiv ist. Die Vorschlagsliste zeigt nur, was auf dem gewählten Gerät möglich ist (Batteriecodes sind ausgeblendet, außer das Gerät ist in den Einstellungen als Hybrid-Wechselrichter eingestellt).",
-    "fr": "Vérifie si un défaut/une alarme précis est actif en ce moment. La liste de suggestions ne montre que ce qui est possible sur l'appareil choisi (les codes liés à la batterie sont masqués, sauf si l'appareil est réglé comme onduleur hybride dans ses paramètres).",
-    "it": "Verifica se un determinato guasto/allarme è attivo in questo momento. L'elenco dei suggerimenti mostra solo ciò che è possibile sul dispositivo scelto (i codici della batteria sono nascosti, a meno che il dispositivo non sia impostato come inverter ibrido nelle impostazioni).",
-    "sv": "Kontrollerar om ett visst fel/larm är aktivt just nu. Förslagslistan visar bara det som är möjligt på den valda enheten (batterikoder döljs om inte enheten är inställd som hybridväxelriktare i inställningarna).",
-    "no": "Sjekker om en bestemt feil/alarm er aktiv akkurat nå. Forslagslisten viser bare det som er mulig på den valgte enheten (batterikoder skjules med mindre enheten er satt som hybridvekselretter i innstillingene).",
-    "es": "Comprueba si un fallo/alarma concreto está activo en este momento. La lista de sugerencias solo muestra lo posible en el dispositivo elegido (los códigos de batería se ocultan salvo que el dispositivo esté configurado como inversor híbrido en sus ajustes).",
-    "da": "Kontrollerer om en bestemt fejl/alarm er aktiv lige nu. Forslagslisten viser kun det, der er muligt på den valgte enhed (batterikoder skjules, medmindre enheden er sat som hybridvekselretter i indstillingerne).",
-    "pl": "Sprawdza, czy określona usterka/alarm jest teraz aktywna. Lista podpowiedzi pokazuje tylko to, co możliwe na wybranym urządzeniu (kody baterii są ukryte, chyba że urządzenie jest ustawione w ustawieniach jako falownik hybrydowy)."
+    "en": "No longer used: the DTU doesn't report fault codes (its number is only today's warning count), so no fault ever matches.",
+    "nl": "Niet meer in gebruik: de DTU meldt geen storingscodes (het getal is alleen het aantal waarschuwingen van vandaag), dus geen enkele storing komt overeen.",
+    "de": "Nicht mehr verwendet: Der DTU meldet keine Störungscodes (die Zahl ist nur die Anzahl der heutigen Warnungen), daher trifft keine Störung zu.",
+    "fr": "N'est plus utilisée : le DTU ne signale pas de codes de défaut (le nombre n'est que le décompte des avertissements du jour), aucun défaut ne correspond donc jamais.",
+    "it": "Non più utilizzata: il DTU non segnala codici di guasto (il numero è solo il conteggio degli avvisi di oggi), quindi nessun guasto corrisponde mai.",
+    "sv": "Används inte längre: DTU:n rapporterar inga felkoder (talet är bara antalet varningar idag), så inget fel matchar någonsin.",
+    "no": "Brukes ikke lenger: DTU-en rapporterer ingen feilkoder (tallet er bare antall advarsler i dag), så ingen feil stemmer noen gang.",
+    "es": "Ya no se usa: el DTU no informa de códigos de fallo (el número es solo el recuento de avisos de hoy), así que ningún fallo coincide nunca.",
+    "da": "Bruges ikke længere: DTU'en rapporterer ingen fejlkoder (tallet er kun antallet af advarsler i dag), så ingen fejl matcher nogensinde.",
+    "pl": "Nieużywana: DTU nie zgłasza kodów usterek (liczba to tylko dzisiejsza liczba ostrzeżeń), więc żadna usterka nigdy nie pasuje."
   },
   "args": [
     {

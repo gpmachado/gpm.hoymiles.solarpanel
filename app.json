@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "gpm.hoymiles.solarpanel",
-  "version": "1.1.37",
+  "version": "1.1.38",
   "compatibility": ">=13.0.0",
   "sdk": 3,
   "runtime": "python",
@@ -249,17 +249,18 @@
           "da": "Fejl/alarm registreret",
           "pl": "Wykryto usterkę/alarm"
         },
+        "deprecated": true,
         "hint": {
-          "en": "Triggered when the microinverter transitions from OK into a fault/alarm state (fires once per new fault, not on every poll while it persists).",
-          "nl": "Wordt geactiveerd wanneer de micro-omvormer van OK naar een storing/alarm gaat (één keer per nieuwe storing, niet bij elke uitlezing zolang die aanhoudt).",
-          "de": "Wird ausgelöst, wenn der Mikrowechselrichter von OK in einen Störungs-/Alarmzustand wechselt (einmal pro neuer Störung, nicht bei jeder Abfrage, solange sie anhält).",
-          "fr": "Déclenché quand le micro-onduleur passe de OK à un état de défaut/alarme (une fois par nouveau défaut, pas à chaque interrogation tant qu'il persiste).",
-          "it": "Attivato quando il microinverter passa da OK a uno stato di guasto/allarme (una volta per ogni nuovo guasto, non a ogni lettura finché persiste).",
-          "sv": "Utlöses när mikroväxelriktaren går från OK till fel-/larmläge (en gång per nytt fel, inte vid varje avläsning medan det kvarstår).",
-          "no": "Utløses når mikrovekselretteren går fra OK til feil-/alarmtilstand (én gang per ny feil, ikke ved hver avlesning mens den varer).",
-          "es": "Se activa cuando el microinversor pasa de OK a un estado de fallo/alarma (una vez por cada fallo nuevo, no en cada lectura mientras persiste).",
-          "da": "Udløses når mikrovekselretteren går fra OK til fejl-/alarmtilstand (én gang pr. ny fejl, ikke ved hver aflæsning, mens den varer).",
-          "pl": "Uruchamiany, gdy mikrofalownik przechodzi ze stanu OK w stan usterki/alarmu (raz na każdą nową usterkę, nie przy każdym odczycie, dopóki trwa)."
+          "en": "No longer used: the DTU doesn't report active faults (its number is only today's warning count), so this card doesn't fire.",
+          "nl": "Niet meer in gebruik: de DTU meldt geen actieve storingen (het getal is alleen het aantal waarschuwingen van vandaag), dus deze kaart wordt niet geactiveerd.",
+          "de": "Nicht mehr verwendet: Der DTU meldet keine aktiven Störungen (die Zahl ist nur die Anzahl der heutigen Warnungen), daher löst diese Karte nicht aus.",
+          "fr": "N'est plus utilisée : le DTU ne signale pas de défauts actifs (le nombre n'est que le décompte des avertissements du jour), cette carte ne se déclenche donc pas.",
+          "it": "Non più utilizzata: il DTU non segnala guasti attivi (il numero è solo il conteggio degli avvisi di oggi), quindi questa scheda non si attiva.",
+          "sv": "Används inte längre: DTU:n rapporterar inga aktiva fel (talet är bara antalet varningar idag), så kortet utlöses inte.",
+          "no": "Brukes ikke lenger: DTU-en rapporterer ingen aktive feil (tallet er bare antall advarsler i dag), så kortet utløses ikke.",
+          "es": "Ya no se usa: el DTU no informa de fallos activos (el número es solo el recuento de avisos de hoy), así que esta tarjeta no se activa.",
+          "da": "Bruges ikke længere: DTU'en rapporterer ingen aktive fejl (tallet er kun antallet af advarsler i dag), så kortet udløses ikke.",
+          "pl": "Nieużywana: DTU nie zgłasza aktywnych usterek (liczba to tylko dzisiejsza liczba ostrzeżeń), więc ta karta się nie uruchamia."
         },
         "args": [
           {
@@ -454,17 +455,18 @@
           "da": "Fejl !{{er|er ikke}} [[fault]]",
           "pl": "Usterka !{{jest|nie jest}} [[fault]]"
         },
+        "deprecated": true,
         "hint": {
-          "en": "Checks whether a specific fault/alarm is currently active. The suggestion list is filtered to what's possible on the selected device (battery-specific codes are hidden unless the device is set as a hybrid inverter in its settings).",
-          "nl": "Controleert of een bepaalde storing/alarm op dit moment actief is. De suggestielijst toont alleen wat op het gekozen apparaat mogelijk is (batterijcodes zijn verborgen, tenzij het apparaat in de instellingen als hybride omvormer is ingesteld).",
-          "de": "Prüft, ob eine bestimmte Störung/ein bestimmter Alarm gerade aktiv ist. Die Vorschlagsliste zeigt nur, was auf dem gewählten Gerät möglich ist (Batteriecodes sind ausgeblendet, außer das Gerät ist in den Einstellungen als Hybrid-Wechselrichter eingestellt).",
-          "fr": "Vérifie si un défaut/une alarme précis est actif en ce moment. La liste de suggestions ne montre que ce qui est possible sur l'appareil choisi (les codes liés à la batterie sont masqués, sauf si l'appareil est réglé comme onduleur hybride dans ses paramètres).",
-          "it": "Verifica se un determinato guasto/allarme è attivo in questo momento. L'elenco dei suggerimenti mostra solo ciò che è possibile sul dispositivo scelto (i codici della batteria sono nascosti, a meno che il dispositivo non sia impostato come inverter ibrido nelle impostazioni).",
-          "sv": "Kontrollerar om ett visst fel/larm är aktivt just nu. Förslagslistan visar bara det som är möjligt på den valda enheten (batterikoder döljs om inte enheten är inställd som hybridväxelriktare i inställningarna).",
-          "no": "Sjekker om en bestemt feil/alarm er aktiv akkurat nå. Forslagslisten viser bare det som er mulig på den valgte enheten (batterikoder skjules med mindre enheten er satt som hybridvekselretter i innstillingene).",
-          "es": "Comprueba si un fallo/alarma concreto está activo en este momento. La lista de sugerencias solo muestra lo posible en el dispositivo elegido (los códigos de batería se ocultan salvo que el dispositivo esté configurado como inversor híbrido en sus ajustes).",
-          "da": "Kontrollerer om en bestemt fejl/alarm er aktiv lige nu. Forslagslisten viser kun det, der er muligt på den valgte enhed (batterikoder skjules, medmindre enheden er sat som hybridvekselretter i indstillingerne).",
-          "pl": "Sprawdza, czy określona usterka/alarm jest teraz aktywna. Lista podpowiedzi pokazuje tylko to, co możliwe na wybranym urządzeniu (kody baterii są ukryte, chyba że urządzenie jest ustawione w ustawieniach jako falownik hybrydowy)."
+          "en": "No longer used: the DTU doesn't report fault codes (its number is only today's warning count), so no fault ever matches.",
+          "nl": "Niet meer in gebruik: de DTU meldt geen storingscodes (het getal is alleen het aantal waarschuwingen van vandaag), dus geen enkele storing komt overeen.",
+          "de": "Nicht mehr verwendet: Der DTU meldet keine Störungscodes (die Zahl ist nur die Anzahl der heutigen Warnungen), daher trifft keine Störung zu.",
+          "fr": "N'est plus utilisée : le DTU ne signale pas de codes de défaut (le nombre n'est que le décompte des avertissements du jour), aucun défaut ne correspond donc jamais.",
+          "it": "Non più utilizzata: il DTU non segnala codici di guasto (il numero è solo il conteggio degli avvisi di oggi), quindi nessun guasto corrisponde mai.",
+          "sv": "Används inte längre: DTU:n rapporterar inga felkoder (talet är bara antalet varningar idag), så inget fel matchar någonsin.",
+          "no": "Brukes ikke lenger: DTU-en rapporterer ingen feilkoder (tallet er bare antall advarsler i dag), så ingen feil stemmer noen gang.",
+          "es": "Ya no se usa: el DTU no informa de códigos de fallo (el número es solo el recuento de avisos de hoy), así que ningún fallo coincide nunca.",
+          "da": "Bruges ikke længere: DTU'en rapporterer ingen fejlkoder (tallet er kun antallet af advarsler i dag), så ingen fejl matcher nogensinde.",
+          "pl": "Nieużywana: DTU nie zgłasza kodów usterek (liczba to tylko dzisiejsza liczba ostrzeżeń), więc żadna usterka nigdy nie pasuje."
         },
         "args": [
           {
@@ -508,13 +510,26 @@
           "en": "Fault/alarm !{{is|isn't}} active",
           "nl": "Storing/alarm !{{is|is niet}} actief",
           "de": "Störung/Alarm !{{ist|ist nicht}} aktiv",
-          "fr": "Défaut/alarme !{{est|n'est pas}} actif",
+          "fr": "Défaut/alarme !{{en cours|pas en cours}}",
           "it": "Guasto/allarme !{{è|non è}} attivo",
           "sv": "Fel/larm !{{är|är inte}} aktivt",
           "no": "Feil/alarm !{{er|er ikke}} aktiv",
-          "es": "Fallo/alarma !{{está|no está}} activo",
+          "es": "Fallo/alarma !{{en curso|no en curso}}",
           "da": "Fejl/alarm !{{er|er ikke}} aktiv",
-          "pl": "Usterka/alarm !{{jest|nie jest}} aktywna"
+          "pl": "Usterka/alarm !{{występuje|nie występuje}}"
+        },
+        "deprecated": true,
+        "hint": {
+          "en": "No longer used: the DTU doesn't report active faults (its number is only today's warning count), so no fault is ever active.",
+          "nl": "Niet meer in gebruik: de DTU meldt geen actieve storingen (het getal is alleen het aantal waarschuwingen van vandaag), dus er is nooit een storing actief.",
+          "de": "Nicht mehr verwendet: Der DTU meldet keine aktiven Störungen (die Zahl ist nur die Anzahl der heutigen Warnungen), daher ist nie eine Störung aktiv.",
+          "fr": "N'est plus utilisée : le DTU ne signale pas de défauts actifs (le nombre n'est que le décompte des avertissements du jour), aucun défaut n'est donc jamais en cours.",
+          "it": "Non più utilizzata: il DTU non segnala guasti attivi (il numero è solo il conteggio degli avvisi di oggi), quindi nessun guasto risulta mai attivo.",
+          "sv": "Används inte längre: DTU:n rapporterar inga aktiva fel (talet är bara antalet varningar idag), så inget fel är någonsin aktivt.",
+          "no": "Brukes ikke lenger: DTU-en rapporterer ingen aktive feil (tallet er bare antall advarsler i dag), så ingen feil er noen gang aktiv.",
+          "es": "Ya no se usa: el DTU no informa de fallos activos (el número es solo el recuento de avisos de hoy), así que nunca hay un fallo en curso.",
+          "da": "Bruges ikke længere: DTU'en rapporterer ingen aktive fejl (tallet er kun antallet af advarsler i dag), så ingen fejl er nogensinde aktiv.",
+          "pl": "Nieużywana: DTU nie zgłasza aktywnych usterek (liczba to tylko dzisiejsza liczba ostrzeżeń), więc usterka nigdy nie występuje."
         },
         "args": [
           {
@@ -1243,16 +1258,16 @@
     "fault_description": {
       "type": "string",
       "title": {
-        "en": "Fault / Alarm Detail",
-        "nl": "Storing / Alarm Detail",
-        "de": "Störung / Alarm Detail",
-        "fr": "Détail Défaut / Alarme",
-        "it": "Dettaglio Guasto / Allarme",
-        "sv": "Fel / Larm Detalj",
-        "no": "Feil / Alarm Detalj",
-        "es": "Detalle Fallo / Alarma",
-        "da": "Fejl / Alarm Detalje",
-        "pl": "Szczegóły Usterki / Alarmu"
+        "en": "Warnings Today",
+        "nl": "Waarschuwingen vandaag",
+        "de": "Warnungen heute",
+        "fr": "Avertissements aujourd'hui",
+        "it": "Avvisi oggi",
+        "sv": "Varningar idag",
+        "no": "Advarsler i dag",
+        "es": "Avisos hoy",
+        "da": "Advarsler i dag",
+        "pl": "Ostrzeżenia dziś"
       },
       "getable": true,
       "setable": false,

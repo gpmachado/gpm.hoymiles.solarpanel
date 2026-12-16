@@ -1,16 +1,16 @@
 {
   "type": "string",
   "title": {
-    "en": "Fault / Alarm Detail",
-    "nl": "Storing / Alarm Detail",
-    "de": "Störung / Alarm Detail",
-    "fr": "Détail Défaut / Alarme",
-    "it": "Dettaglio Guasto / Allarme",
-    "sv": "Fel / Larm Detalj",
-    "no": "Feil / Alarm Detalj",
-    "es": "Detalle Fallo / Alarma",
-    "da": "Fejl / Alarm Detalje",
-    "pl": "Szczegóły Usterki / Alarmu"
+    "en": "Warnings Today",
+    "nl": "Waarschuwingen vandaag",
+    "de": "Warnungen heute",
+    "fr": "Avertissements aujourd'hui",
+    "it": "Avvisi oggi",
+    "sv": "Varningar idag",
+    "no": "Advarsler i dag",
+    "es": "Avisos hoy",
+    "da": "Advarsler i dag",
+    "pl": "Ostrzeżenia dziś"
   },
   "getable": true,
   "setable": false,
