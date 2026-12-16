@@ -13,16 +13,16 @@
     "pl": "Dzienne dane zaktualizowane"
   },
   "hint": {
-    "en": "Triggered once per day when the inverter stops producing (at sunset). Use the token to read today's total energy production.",
-    "nl": "Wordt eenmaal per dag geactiveerd wanneer de omvormer stopt met produceren (bij zonsondergang). Gebruik het token om de totale productie van vandaag te lezen.",
-    "de": "Wird einmal täglich ausgelöst, wenn der Wechselrichter die Produktion beendet (bei Sonnenuntergang). Mit dem Token lässt sich die heutige Gesamtproduktion auslesen.",
-    "fr": "Déclenché une fois par jour quand l'onduleur cesse de produire (au coucher du soleil). Utilisez le jeton pour lire la production totale du jour.",
-    "it": "Attivato una volta al giorno quando l'inverter smette di produrre (al tramonto). Usa il token per leggere la produzione totale di oggi.",
-    "sv": "Utlöses en gång per dag när växelriktaren slutar producera (vid solnedgång). Använd token för att läsa dagens totala produktion.",
-    "no": "Utløses én gang per dag når vekselretteren slutter å produsere (ved solnedgang). Bruk token for å lese dagens totale produksjon.",
-    "es": "Se activa una vez al día cuando el inversor deja de producir (al atardecer). Usa el token para leer la producción total de hoy.",
-    "da": "Udløses én gang om dagen, når vekselretteren holder op med at producere (ved solnedgang). Brug token til at læse dagens samlede produktion.",
-    "pl": "Uruchamiany raz dziennie, gdy falownik przestaje produkować (o zachodzie słońca). Użyj tokenu, aby odczytać dzisiejszą łączną produkcję."
+    "en": "Triggered once per day when the inverter stops producing (at sunset). Use the tag to read today's total energy production.",
+    "nl": "Wordt eenmaal per dag geactiveerd wanneer de omvormer stopt met produceren (bij zonsondergang). Gebruik de tag om de totale productie van vandaag te lezen.",
+    "de": "Wird einmal täglich ausgelöst, wenn der Wechselrichter die Produktion beendet (bei Sonnenuntergang). Mit dem Tag lässt sich die heutige Gesamtproduktion auslesen.",
+    "fr": "Déclenché une fois par jour quand l'onduleur cesse de produire (au coucher du soleil). Utilisez le tag pour lire la production totale du jour.",
+    "it": "Attivato una volta al giorno quando l'inverter smette di produrre (al tramonto). Usa il tag per leggere la produzione totale di oggi.",
+    "sv": "Utlöses en gång per dag när växelriktaren slutar producera (vid solnedgång). Använd taggen för att läsa dagens totala produktion.",
+    "no": "Utløses én gang per dag når vekselretteren slutter å produsere (ved solnedgang). Bruk taggen for å lese dagens totale produksjon.",
+    "es": "Se activa una vez al día cuando el inversor deja de producir (al atardecer). Usa la etiqueta para leer la producción total de hoy.",
+    "da": "Udløses én gang om dagen, når vekselretteren holder op med at producere (ved solnedgang). Brug tagget til at læse dagens samlede produktion.",
+    "pl": "Uruchamiany raz dziennie, gdy falownik przestaje produkować (o zachodzie słońca). Użyj znacznika, aby odczytać dzisiejszą łączną produkcję."
   },
   "args": [
     {

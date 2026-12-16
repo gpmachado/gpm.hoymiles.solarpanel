@@ -13,16 +13,16 @@
     "pl": "Dane falownika zaktualizowane"
   },
   "hint": {
-    "en": "Triggered on every successful poll (every 60 s by default). Use tokens to read current power and today's accumulated energy.",
-    "nl": "Wordt geactiveerd bij elke geslaagde uitlezing (standaard elke 60 s). Gebruik de tokens om het huidige vermogen en de energie van vandaag te lezen.",
-    "de": "Wird bei jeder erfolgreichen Abfrage ausgelöst (standardmäßig alle 60 s). Mit den Tokens lassen sich die aktuelle Leistung und die heutige Energie auslesen.",
-    "fr": "Déclenché à chaque interrogation réussie (toutes les 60 s par défaut). Utilisez les jetons pour lire la puissance actuelle et l'énergie du jour.",
-    "it": "Attivato a ogni lettura riuscita (ogni 60 s per impostazione predefinita). Usa i token per leggere la potenza attuale e l'energia di oggi.",
-    "sv": "Utlöses vid varje lyckad avläsning (var 60:e s som standard). Använd token för att läsa aktuell effekt och dagens energi.",
-    "no": "Utløses ved hver vellykket avlesning (hvert 60. s som standard). Bruk token for å lese nåværende effekt og dagens energi.",
-    "es": "Se activa en cada lectura correcta (cada 60 s por defecto). Usa los tokens para leer la potencia actual y la energía de hoy.",
-    "da": "Udløses ved hver vellykket aflæsning (hvert 60. s som standard). Brug token til at læse aktuel effekt og dagens energi.",
-    "pl": "Uruchamiany przy każdym udanym odczycie (domyślnie co 60 s). Użyj tokenów, aby odczytać aktualną moc i dzisiejszą energię."
+    "en": "Triggered on every successful poll (every 60 s by default). Use tags to read current power and today's accumulated energy.",
+    "nl": "Wordt geactiveerd bij elke geslaagde uitlezing (standaard elke 60 s). Gebruik de tags om het huidige vermogen en de energie van vandaag te lezen.",
+    "de": "Wird bei jeder erfolgreichen Abfrage ausgelöst (standardmäßig alle 60 s). Mit den Tags lassen sich die aktuelle Leistung und die heutige Energie auslesen.",
+    "fr": "Déclenché à chaque interrogation réussie (toutes les 60 s par défaut). Utilisez les tags pour lire la puissance actuelle et l'énergie du jour.",
+    "it": "Attivato a ogni lettura riuscita (ogni 60 s per impostazione predefinita). Usa i tag per leggere la potenza attuale e l'energia di oggi.",
+    "sv": "Utlöses vid varje lyckad avläsning (var 60:e s som standard). Använd taggarna för att läsa aktuell effekt och dagens energi.",
+    "no": "Utløses ved hver vellykket avlesning (hvert 60. s som standard). Bruk taggene for å lese nåværende effekt og dagens energi.",
+    "es": "Se activa en cada lectura correcta (cada 60 s por defecto). Usa las etiquetas para leer la potencia actual y la energía de hoy.",
+    "da": "Udløses ved hver vellykket aflæsning (hvert 60. s som standard). Brug tags til at læse aktuel effekt og dagens energi.",
+    "pl": "Uruchamiany przy każdym udanym odczycie (domyślnie co 60 s). Użyj znaczników, aby odczytać aktualną moc i dzisiejszą energię."
   },
   "args": [
     {

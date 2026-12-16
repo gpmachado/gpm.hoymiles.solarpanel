@@ -42,10 +42,12 @@
       }
     }
   },
-  "energy": { "meterPowerExportedCapability": "meter_power" },
+  "energy": {
+    "meterPowerExportedCapability": "meter_power"
+  },
   "images": {
-    "small":  "{{driverAssetsPath}}/images/small.png",
-    "large":  "{{driverAssetsPath}}/images/large.png",
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
     "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
   },
   "settings": [
@@ -116,7 +118,9 @@
         "da": "Minimum 35 sekunder.",
         "pl": "Minimum 35 sekund."
       },
-      "value": 60, "min": 35, "max": 3600
+      "value": 60,
+      "min": 35,
+      "max": 3600
     },
     {
       "id": "solar_latitude",
@@ -205,7 +209,9 @@
         "da": "Registreres automatisk. Skift kun hvis forkert.",
         "pl": "Wykrywane automatycznie. Zmień tylko jeśli jest błąd."
       },
-      "value": 2, "min": 1, "max": 32
+      "value": 2,
+      "min": 1,
+      "max": 32
     },
     {
       "id": "three_phase",
@@ -350,7 +356,10 @@
         "da": "Vekselretternes samlede AC-effekt, f.eks. 1600 for én HMS-1600. Når den er angivet, tilføjes et felt Effektandel (%): aktuel effekt ÷ nominel effekt — f.eks. til Flows som \"produktion under 10%\". 0 = fra. Virker straks, ingen ny parring nødvendig.",
         "pl": "Łączna moc AC falowników, np. 1600 dla jednego HMS-1600. Gdy ustawiona, dodaje kafelek Współczynnik Mocy (%): aktualna moc ÷ moc znamionowa — np. do Flows typu \"produkcja poniżej 10%\". 0 = wyłączone. Działa od razu, bez ponownego parowania."
       },
-      "value": 0, "min": 0, "max": 100000, "units": {
+      "value": 0,
+      "min": 0,
+      "max": 100000,
+      "units": {
         "en": "W",
         "nl": "W",
         "de": "W",
@@ -397,24 +406,24 @@
       "type": "checkbox",
       "label": {
         "en": "Debug logging (for diagnostic reports)",
-        "nl": "Debuglogboek (voor diagnoserapporten)",
+        "nl": "Debuglogboek (voor diagnostische rapporten)",
         "de": "Debug-Protokoll (für Diagnoseberichte)",
         "fr": "Journal de débogage (pour rapports de diagnostic)",
-        "it": "Log di debug (per report diagnostici)",
-        "sv": "Felsökningslogg (för diagnosrapporter)",
-        "no": "Feilsøkingslogg (for diagnoserapporter)",
+        "it": "Log di debug (per rapporti diagnostici)",
+        "sv": "Felsökningslogg (för diagnostikrapporter)",
+        "no": "Feilsøkingslogg (for diagnostikkrapporter)",
         "es": "Registro de depuración (para informes de diagnóstico)",
         "da": "Fejlfindingslog (til diagnoserapporter)",
-        "pl": "Logowanie debugowania (do raportów diagnostycznych)"
+        "pl": "Logowanie debug (do raportów diagnostycznych)"
       },
       "hint": {
         "en": "Only when asked for a diagnostic report. Logs every poll and each request to this DTU (never the Wi-Fi password or encryption keys). Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes.",
-        "nl": "Alleen als om een diagnoserapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan deze DTU (nooit het wifi-wachtwoord of de encryptiesleutels). Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnoserapport (Homey-app → Apps → deze app → Diagnoserapport versturen). Schakelt zichzelf na 60 minuten uit.",
+        "nl": "Alleen als om een diagnostisch rapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan deze DTU (nooit het wifi-wachtwoord of de encryptiesleutels). Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnostisch rapport (Homey-app → Apps → deze app → Diagnostisch rapport versturen). Schakelt zichzelf na 60 minuten uit.",
         "de": "Nur wenn ein Diagnosebericht angefordert wurde. Protokolliert jede Abfrage und jede Anfrage an diesen DTU (nie das WLAN-Passwort oder die Schlüssel). Einschalten, warten bis das Problem auftritt, dann einen Diagnosebericht senden (Homey-App → Apps → diese App → Diagnosebericht senden). Schaltet sich nach 60 Minuten selbst aus.",
         "fr": "Uniquement si un rapport de diagnostic est demandé. Journalise chaque interrogation et chaque requête vers ce DTU (jamais le mot de passe Wi-Fi ni les clés de chiffrement). Activez-le, attendez que le problème se produise, puis envoyez un rapport de diagnostic (app Homey → Apps → cette app → Envoyer un rapport de diagnostic). Se désactive après 60 minutes.",
-        "it": "Solo se viene richiesto un report diagnostico. Registra ogni lettura e ogni richiesta a questo DTU (mai la password Wi-Fi o le chiavi di crittografia). Attivalo, attendi che si verifichi il problema, poi invia un report diagnostico (app Homey → App → questa app → Invia report diagnostico). Si disattiva da solo dopo 60 minuti.",
-        "sv": "Endast när en diagnosrapport efterfrågas. Loggar varje avläsning och varje förfrågan till denna DTU (aldrig Wi-Fi-lösenordet eller krypteringsnycklarna). Slå på, vänta tills problemet uppstår och skicka sedan en diagnosrapport (Homey-appen → Appar → denna app → Skicka diagnosrapport). Stänger av sig själv efter 60 minuter.",
-        "no": "Bare når du blir bedt om en diagnoserapport. Logger hver avlesning og hver forespørsel til denne DTU-en (aldri Wi-Fi-passordet eller krypteringsnøklene). Slå den på, vent til problemet oppstår, og send så en diagnoserapport (Homey-appen → Apper → denne appen → Send diagnoserapport). Slår seg av etter 60 minutter.",
+        "it": "Solo se viene richiesto un rapporto diagnostico. Registra ogni lettura e ogni richiesta a questo DTU (mai la password Wi-Fi o le chiavi di crittografia). Attivalo, attendi che si verifichi il problema, poi invia un rapporto diagnostico (app Homey → App → questa app → Invia rapporto diagnostico). Si disattiva da solo dopo 60 minuti.",
+        "sv": "Endast när en diagnostikrapport efterfrågas. Loggar varje avläsning och varje förfrågan till denna DTU (aldrig Wi-Fi-lösenordet eller krypteringsnycklarna). Slå på, vänta tills problemet uppstår och skicka sedan en diagnostikrapport (Homey-appen → Appar → denna app → Skicka diagnostikrapport). Stänger av sig själv efter 60 minuter.",
+        "no": "Bare når du blir bedt om en diagnostikkrapport. Logger hver avlesning og hver forespørsel til denne DTU-en (aldri Wi-Fi-passordet eller krypteringsnøklene). Slå den på, vent til problemet oppstår, og send så en diagnostikkrapport (Homey-appen → Apper → denne appen → Send diagnostikkrapport). Slår seg av etter 60 minutter.",
         "es": "Solo cuando se pida un informe de diagnóstico. Registra cada lectura y cada petición a este DTU (nunca la contraseña Wi-Fi ni las claves de cifrado). Actívalo, espera a que ocurra el problema y envía un informe de diagnóstico (app Homey → Apps → esta app → Enviar informe de diagnóstico). Se desactiva solo tras 60 minutos.",
         "da": "Kun når der bedes om en diagnoserapport. Logger hver aflæsning og hver forespørgsel til denne DTU (aldrig Wi-Fi-adgangskoden eller krypteringsnøglerne). Slå den til, vent til problemet opstår, og send derefter en diagnoserapport (Homey-appen → Apps → denne app → Send diagnoserapport). Slår sig selv fra efter 60 minutter.",
         "pl": "Tylko na prośbę o raport diagnostyczny. Zapisuje każdy odczyt i każde zapytanie do tego DTU (nigdy hasła Wi-Fi ani kluczy szyfrowania). Włącz, poczekaj, aż wystąpi problem, a potem wyślij raport diagnostyczny (aplikacja Homey → Aplikacje → ta aplikacja → Wyślij raport diagnostyczny). Wyłącza się samo po 60 minutach."
@@ -655,12 +664,16 @@
   "pair": [
     {
       "id": "login",
-      "navigation": { "next": "list_devices" }
+      "navigation": {
+        "next": "list_devices"
+      }
     },
     {
       "id": "list_devices",
       "template": "list_devices",
-      "navigation": { "next": "add_devices" }
+      "navigation": {
+        "next": "add_devices"
+      }
     },
     {
       "id": "add_devices",
@@ -668,6 +681,8 @@
     }
   ],
   "repair": [
-    { "id": "repair_device" }
+    {
+      "id": "repair_device"
+    }
   ]
 }

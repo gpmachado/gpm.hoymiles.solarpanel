@@ -130,16 +130,16 @@
           "pl": "Dzienne dane zaktualizowane"
         },
         "hint": {
-          "en": "Triggered once per day when the inverter stops producing (at sunset). Use the token to read today's total energy production.",
-          "nl": "Wordt eenmaal per dag geactiveerd wanneer de omvormer stopt met produceren (bij zonsondergang). Gebruik het token om de totale productie van vandaag te lezen.",
-          "de": "Wird einmal täglich ausgelöst, wenn der Wechselrichter die Produktion beendet (bei Sonnenuntergang). Mit dem Token lässt sich die heutige Gesamtproduktion auslesen.",
-          "fr": "Déclenché une fois par jour quand l'onduleur cesse de produire (au coucher du soleil). Utilisez le jeton pour lire la production totale du jour.",
-          "it": "Attivato una volta al giorno quando l'inverter smette di produrre (al tramonto). Usa il token per leggere la produzione totale di oggi.",
-          "sv": "Utlöses en gång per dag när växelriktaren slutar producera (vid solnedgång). Använd token för att läsa dagens totala produktion.",
-          "no": "Utløses én gang per dag når vekselretteren slutter å produsere (ved solnedgang). Bruk token for å lese dagens totale produksjon.",
-          "es": "Se activa una vez al día cuando el inversor deja de producir (al atardecer). Usa el token para leer la producción total de hoy.",
-          "da": "Udløses én gang om dagen, når vekselretteren holder op med at producere (ved solnedgang). Brug token til at læse dagens samlede produktion.",
-          "pl": "Uruchamiany raz dziennie, gdy falownik przestaje produkować (o zachodzie słońca). Użyj tokenu, aby odczytać dzisiejszą łączną produkcję."
+          "en": "Triggered once per day when the inverter stops producing (at sunset). Use the tag to read today's total energy production.",
+          "nl": "Wordt eenmaal per dag geactiveerd wanneer de omvormer stopt met produceren (bij zonsondergang). Gebruik de tag om de totale productie van vandaag te lezen.",
+          "de": "Wird einmal täglich ausgelöst, wenn der Wechselrichter die Produktion beendet (bei Sonnenuntergang). Mit dem Tag lässt sich die heutige Gesamtproduktion auslesen.",
+          "fr": "Déclenché une fois par jour quand l'onduleur cesse de produire (au coucher du soleil). Utilisez le tag pour lire la production totale du jour.",
+          "it": "Attivato una volta al giorno quando l'inverter smette di produrre (al tramonto). Usa il tag per leggere la produzione totale di oggi.",
+          "sv": "Utlöses en gång per dag när växelriktaren slutar producera (vid solnedgång). Använd taggen för att läsa dagens totala produktion.",
+          "no": "Utløses én gang per dag når vekselretteren slutter å produsere (ved solnedgang). Bruk taggen for å lese dagens totale produksjon.",
+          "es": "Se activa una vez al día cuando el inversor deja de producir (al atardecer). Usa la etiqueta para leer la producción total de hoy.",
+          "da": "Udløses én gang om dagen, når vekselretteren holder op med at producere (ved solnedgang). Brug tagget til at læse dagens samlede produktion.",
+          "pl": "Uruchamiany raz dziennie, gdy falownik przestaje produkować (o zachodzie słońca). Użyj znacznika, aby odczytać dzisiejszą łączną produkcję."
         },
         "args": [
           {
@@ -182,16 +182,16 @@
           "pl": "Dane falownika zaktualizowane"
         },
         "hint": {
-          "en": "Triggered on every successful poll (every 60 s by default). Use tokens to read current power and today's accumulated energy.",
-          "nl": "Wordt geactiveerd bij elke geslaagde uitlezing (standaard elke 60 s). Gebruik de tokens om het huidige vermogen en de energie van vandaag te lezen.",
-          "de": "Wird bei jeder erfolgreichen Abfrage ausgelöst (standardmäßig alle 60 s). Mit den Tokens lassen sich die aktuelle Leistung und die heutige Energie auslesen.",
-          "fr": "Déclenché à chaque interrogation réussie (toutes les 60 s par défaut). Utilisez les jetons pour lire la puissance actuelle et l'énergie du jour.",
-          "it": "Attivato a ogni lettura riuscita (ogni 60 s per impostazione predefinita). Usa i token per leggere la potenza attuale e l'energia di oggi.",
-          "sv": "Utlöses vid varje lyckad avläsning (var 60:e s som standard). Använd token för att läsa aktuell effekt och dagens energi.",
-          "no": "Utløses ved hver vellykket avlesning (hvert 60. s som standard). Bruk token for å lese nåværende effekt og dagens energi.",
-          "es": "Se activa en cada lectura correcta (cada 60 s por defecto). Usa los tokens para leer la potencia actual y la energía de hoy.",
-          "da": "Udløses ved hver vellykket aflæsning (hvert 60. s som standard). Brug token til at læse aktuel effekt og dagens energi.",
-          "pl": "Uruchamiany przy każdym udanym odczycie (domyślnie co 60 s). Użyj tokenów, aby odczytać aktualną moc i dzisiejszą energię."
+          "en": "Triggered on every successful poll (every 60 s by default). Use tags to read current power and today's accumulated energy.",
+          "nl": "Wordt geactiveerd bij elke geslaagde uitlezing (standaard elke 60 s). Gebruik de tags om het huidige vermogen en de energie van vandaag te lezen.",
+          "de": "Wird bei jeder erfolgreichen Abfrage ausgelöst (standardmäßig alle 60 s). Mit den Tags lassen sich die aktuelle Leistung und die heutige Energie auslesen.",
+          "fr": "Déclenché à chaque interrogation réussie (toutes les 60 s par défaut). Utilisez les tags pour lire la puissance actuelle et l'énergie du jour.",
+          "it": "Attivato a ogni lettura riuscita (ogni 60 s per impostazione predefinita). Usa i tag per leggere la potenza attuale e l'energia di oggi.",
+          "sv": "Utlöses vid varje lyckad avläsning (var 60:e s som standard). Använd taggarna för att läsa aktuell effekt och dagens energi.",
+          "no": "Utløses ved hver vellykket avlesning (hvert 60. s som standard). Bruk taggene for å lese nåværende effekt og dagens energi.",
+          "es": "Se activa en cada lectura correcta (cada 60 s por defecto). Usa las etiquetas para leer la potencia actual y la energía de hoy.",
+          "da": "Udløses ved hver vellykket aflæsning (hvert 60. s som standard). Brug tags til at læse aktuel effekt og dagens energi.",
+          "pl": "Uruchamiany przy każdym udanym odczycie (domyślnie co 60 s). Użyj znaczników, aby odczytać aktualną moc i dzisiejszą energię."
         },
         "args": [
           {
@@ -972,24 +972,24 @@
           "type": "checkbox",
           "label": {
             "en": "Debug logging (for diagnostic reports)",
-            "nl": "Debuglogboek (voor diagnoserapporten)",
+            "nl": "Debuglogboek (voor diagnostische rapporten)",
             "de": "Debug-Protokoll (für Diagnoseberichte)",
             "fr": "Journal de débogage (pour rapports de diagnostic)",
-            "it": "Log di debug (per report diagnostici)",
-            "sv": "Felsökningslogg (för diagnosrapporter)",
-            "no": "Feilsøkingslogg (for diagnoserapporter)",
+            "it": "Log di debug (per rapporti diagnostici)",
+            "sv": "Felsökningslogg (för diagnostikrapporter)",
+            "no": "Feilsøkingslogg (for diagnostikkrapporter)",
             "es": "Registro de depuración (para informes de diagnóstico)",
             "da": "Fejlfindingslog (til diagnoserapporter)",
-            "pl": "Logowanie debugowania (do raportów diagnostycznych)"
+            "pl": "Logowanie debug (do raportów diagnostycznych)"
           },
           "hint": {
             "en": "Only when asked for a diagnostic report. Logs every poll and each request to this DTU (never the Wi-Fi password or encryption keys). Turn it on, wait for the problem to happen, then send a diagnostic report (Homey app → Apps → this app → Send diagnostic report). Switches itself off after 60 minutes.",
-            "nl": "Alleen als om een diagnoserapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan deze DTU (nooit het wifi-wachtwoord of de encryptiesleutels). Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnoserapport (Homey-app → Apps → deze app → Diagnoserapport versturen). Schakelt zichzelf na 60 minuten uit.",
+            "nl": "Alleen als om een diagnostisch rapport wordt gevraagd. Logt elke uitlezing en elk verzoek aan deze DTU (nooit het wifi-wachtwoord of de encryptiesleutels). Zet het aan, wacht tot het probleem optreedt en stuur dan een diagnostisch rapport (Homey-app → Apps → deze app → Diagnostisch rapport versturen). Schakelt zichzelf na 60 minuten uit.",
             "de": "Nur wenn ein Diagnosebericht angefordert wurde. Protokolliert jede Abfrage und jede Anfrage an diesen DTU (nie das WLAN-Passwort oder die Schlüssel). Einschalten, warten bis das Problem auftritt, dann einen Diagnosebericht senden (Homey-App → Apps → diese App → Diagnosebericht senden). Schaltet sich nach 60 Minuten selbst aus.",
             "fr": "Uniquement si un rapport de diagnostic est demandé. Journalise chaque interrogation et chaque requête vers ce DTU (jamais le mot de passe Wi-Fi ni les clés de chiffrement). Activez-le, attendez que le problème se produise, puis envoyez un rapport de diagnostic (app Homey → Apps → cette app → Envoyer un rapport de diagnostic). Se désactive après 60 minutes.",
-            "it": "Solo se viene richiesto un report diagnostico. Registra ogni lettura e ogni richiesta a questo DTU (mai la password Wi-Fi o le chiavi di crittografia). Attivalo, attendi che si verifichi il problema, poi invia un report diagnostico (app Homey → App → questa app → Invia report diagnostico). Si disattiva da solo dopo 60 minuti.",
-            "sv": "Endast när en diagnosrapport efterfrågas. Loggar varje avläsning och varje förfrågan till denna DTU (aldrig Wi-Fi-lösenordet eller krypteringsnycklarna). Slå på, vänta tills problemet uppstår och skicka sedan en diagnosrapport (Homey-appen → Appar → denna app → Skicka diagnosrapport). Stänger av sig själv efter 60 minuter.",
-            "no": "Bare når du blir bedt om en diagnoserapport. Logger hver avlesning og hver forespørsel til denne DTU-en (aldri Wi-Fi-passordet eller krypteringsnøklene). Slå den på, vent til problemet oppstår, og send så en diagnoserapport (Homey-appen → Apper → denne appen → Send diagnoserapport). Slår seg av etter 60 minutter.",
+            "it": "Solo se viene richiesto un rapporto diagnostico. Registra ogni lettura e ogni richiesta a questo DTU (mai la password Wi-Fi o le chiavi di crittografia). Attivalo, attendi che si verifichi il problema, poi invia un rapporto diagnostico (app Homey → App → questa app → Invia rapporto diagnostico). Si disattiva da solo dopo 60 minuti.",
+            "sv": "Endast när en diagnostikrapport efterfrågas. Loggar varje avläsning och varje förfrågan till denna DTU (aldrig Wi-Fi-lösenordet eller krypteringsnycklarna). Slå på, vänta tills problemet uppstår och skicka sedan en diagnostikrapport (Homey-appen → Appar → denna app → Skicka diagnostikrapport). Stänger av sig själv efter 60 minuter.",
+            "no": "Bare når du blir bedt om en diagnostikkrapport. Logger hver avlesning og hver forespørsel til denne DTU-en (aldri Wi-Fi-passordet eller krypteringsnøklene). Slå den på, vent til problemet oppstår, og send så en diagnostikkrapport (Homey-appen → Apper → denne appen → Send diagnostikkrapport). Slår seg av etter 60 minutter.",
             "es": "Solo cuando se pida un informe de diagnóstico. Registra cada lectura y cada petición a este DTU (nunca la contraseña Wi-Fi ni las claves de cifrado). Actívalo, espera a que ocurra el problema y envía un informe de diagnóstico (app Homey → Apps → esta app → Enviar informe de diagnóstico). Se desactiva solo tras 60 minutos.",
             "da": "Kun når der bedes om en diagnoserapport. Logger hver aflæsning og hver forespørgsel til denne DTU (aldrig Wi-Fi-adgangskoden eller krypteringsnøglerne). Slå den til, vent til problemet opstår, og send derefter en diagnoserapport (Homey-appen → Apps → denne app → Send diagnoserapport). Slår sig selv fra efter 60 minutter.",
             "pl": "Tylko na prośbę o raport diagnostyczny. Zapisuje każdy odczyt i każde zapytanie do tego DTU (nigdy hasła Wi-Fi ani kluczy szyfrowania). Włącz, poczekaj, aż wystąpi problem, a potem wyślij raport diagnostyczny (aplikacja Homey → Aplikacje → ta aplikacja → Wyślij raport diagnostyczny). Wyłącza się samo po 60 minutach."
