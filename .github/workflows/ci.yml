@@ -12,8 +12,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
       - name: Install dependencies
@@ -26,10 +26,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
-      # Builds the Python dependencies in Docker (available on GitHub runners).
+      # The Homey builder compiles the Python dependencies for arm64 in Docker,
+      # which needs QEMU emulation on the x86 runner.
+      - uses: docker/setup-qemu-action@v3
       - name: Homey app validate (publish level)
         run: npx --yes homey app validate --level publish
