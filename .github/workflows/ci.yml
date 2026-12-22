@@ -32,6 +32,6 @@ jobs:
           node-version: "22"
       # The Homey builder compiles the Python dependencies for arm64 in Docker,
       # which needs QEMU emulation on the x86 runner.
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@v4
       - name: Homey app validate (publish level)
         run: npx --yes homey app validate --level publish
