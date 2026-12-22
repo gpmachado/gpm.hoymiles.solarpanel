@@ -17,8 +17,9 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-SP = glob.glob("python_packages/*/.venv/lib/python3*/site-packages")[0]
-sys.path.insert(0, SP)
+# python_packages exists after a Homey build; elsewhere (CI) use the pip-installed hoymiles_wifi.
+for SP in glob.glob("python_packages/*/.venv/lib/python3*/site-packages")[:1]:
+    sys.path.insert(0, SP)
 # Stub the Homey SDK and app package imports so device.py loads outside Homey.
 m = types.ModuleType("hoymiles_wifi.dtu")
 m.DTU = object
