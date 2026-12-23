@@ -1,3 +1,3 @@
-Övervaka dina Hoymiles-mikroväxelriktare direkt i ditt lokala nätverk, utan molnkonto. Appen pratar med Hoymiles DTU (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S eller DTU-W100) och känner själv av antal paneler, fastyp och kryptering. Hybridväxelriktare med batteri stöds experimentellt.
+Se hur mycket el dina Hoymiles-mikroväxelriktare producerar, direkt via ditt eget lokala nätverk. Homey pratar direkt med din Hoymiles-DTU, så du behöver inte koppla något molnkonto och dina data stannar hemma.
 
-Du ser aktuell effekt, daglig och total energi, AC-värden, växelriktarens temperatur och effekten för varje panel. Total energi går till Homey Energy som solproduktion och sjunker aldrig på grund av en felaktig avläsning, och Flows kan reagera när produktionen startar eller stoppar eller när en panel slutar producera. Inte knuten till Hoymiles.
+Följ produktionen i Homey Energy, upptäck en panel som halkar efter och låt hemmet använda solen: starta en apparat när produktionen börjar eller få ett meddelande när en panel slutar producera. Inte ansluten till Hoymiles.

@@ -1,3 +1,3 @@
-Volg je Hoymiles-micro-omvormers rechtstreeks via je lokale netwerk, zonder cloudaccount. De app praat met de Hoymiles DTU (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S of DTU-W100) en herkent zelf het aantal panelen, het type fase en de versleuteling. Hybride omvormers met een accu worden experimenteel ondersteund.
+Zie hoeveel stroom je Hoymiles-micro-omvormers opwekken, rechtstreeks via je eigen lokale netwerk. Homey praat direct met je Hoymiles-DTU, dus je hoeft geen cloudaccount te koppelen en je gegevens blijven thuis.
 
-Je ziet het huidige vermogen, de dag- en totaalopbrengst, de AC-waarden, de temperatuur van de omvormer en het vermogen van elk paneel. De totaalopbrengst gaat als zonne-opwek naar Homey Energy en daalt nooit door een foute uitlezing, en met Flows kun je reageren als de opwek start of stopt of als een paneel stopt met produceren. Niet gelieerd aan Hoymiles.
+Volg je opbrengst in Homey Energy, ontdek een paneel dat achterblijft en laat je huis de zon benutten: start een apparaat als de productie begint of krijg een bericht als een paneel stopt. Niet verbonden aan Hoymiles.

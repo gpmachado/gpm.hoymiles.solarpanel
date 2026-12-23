@@ -1,3 +1,3 @@
-Monitoruj mikrofalowniki Hoymiles bezpośrednio w sieci lokalnej, bez konta w chmurze. Aplikacja komunikuje się z DTU Hoymiles (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S lub DTU-W100) i sama wykrywa liczbę paneli, typ faz i szyfrowanie. Falowniki hybrydowe z baterią są obsługiwane eksperymentalnie.
+Zobacz, ile energii produkują Twoje mikrofalowniki Hoymiles, bezpośrednio przez własną sieć lokalną. Homey łączy się bezpośrednio z Twoim DTU Hoymiles, więc nie trzeba podłączać konta w chmurze, a dane zostają w domu.
 
-Widzisz aktualną moc, energię dzienną i łączną, wartości AC, temperaturę falownika i moc każdego panelu. Łączna energia trafia do Homey Energy jako produkcja słoneczna i nigdy nie spada przez błędny odczyt, a Flows mogą reagować, gdy produkcja się zaczyna lub kończy albo gdy panel przestaje produkować. Niezwiązane z Hoymiles.
+Śledź produkcję w Homey Energy, wychwyć panel, który zostaje w tyle, i pozwól domowi korzystać ze słońca: uruchom urządzenie, gdy zaczyna się produkcja, albo otrzymaj wiadomość, gdy panel przestanie działać. Aplikacja niezwiązana z firmą Hoymiles.

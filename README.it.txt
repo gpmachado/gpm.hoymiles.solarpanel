@@ -1,3 +1,3 @@
-Monitora i tuoi microinverter Hoymiles direttamente sulla rete locale, senza account cloud. L'app comunica con il DTU Hoymiles (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S o DTU-W100) e rileva da sola il numero di pannelli, il tipo di fase e la crittografia. Gli inverter ibridi con batteria sono supportati in via sperimentale.
+Scopri quanta energia producono i tuoi microinverter Hoymiles, direttamente dalla tua rete locale. Homey comunica direttamente con la tua DTU Hoymiles: nessun account cloud da collegare e i tuoi dati restano a casa.
 
-Vedi la potenza attuale, l'energia giornaliera e totale, i valori CA, la temperatura dell'inverter e la potenza di ogni pannello. L'energia totale alimenta Homey Energy come produzione solare e non scende mai per una lettura errata, e i Flow possono reagire quando la produzione inizia o si ferma o quando un pannello smette di produrre. Non affiliato a Hoymiles.
+Segui la produzione in Homey Energy, individua un pannello che rende meno e lascia che la casa sfrutti il sole: avvia un elettrodomestico quando inizia la produzione o ricevi un messaggio quando un pannello si ferma. Non affiliata a Hoymiles.

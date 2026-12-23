@@ -1,3 +1,3 @@
-Überwache deine Hoymiles-Mikrowechselrichter direkt im lokalen Netzwerk, ohne Cloud-Konto. Die App spricht mit dem Hoymiles-DTU (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S oder DTU-W100) und erkennt Panelanzahl, Phasentyp und Verschlüsselung selbst. Hybrid-Wechselrichter mit Batterie werden experimentell unterstützt.
+Sieh, wie viel Strom deine Hoymiles-Mikrowechselrichter erzeugen, direkt über dein eigenes lokales Netzwerk. Homey spricht direkt mit deiner Hoymiles-DTU, du musst also kein Cloud-Konto verbinden und deine Daten bleiben zu Hause.
 
-Du siehst die aktuelle Leistung, Tages- und Gesamtenergie, AC-Werte, die Wechselrichtertemperatur und die Leistung jedes Panels. Die Gesamtenergie fließt als Solarproduktion in Homey Energy und sinkt nie durch einen fehlerhaften Messwert, und Flows können reagieren, wenn die Produktion beginnt oder endet oder ein Panel nicht mehr produziert. Nicht mit Hoymiles verbunden.
+Verfolge deine Produktion in Homey Energy, erkenne ein Modul, das zurückfällt, und lass dein Zuhause die Sonne nutzen: Starte ein Gerät, wenn die Produktion beginnt, oder erhalte eine Nachricht, wenn ein Modul ausfällt. Nicht mit Hoymiles verbunden.

@@ -1,3 +1,3 @@
-Følg dine Hoymiles-mikrovekselrettere direkte på dit lokale netværk, uden cloudkonto. Appen taler med Hoymiles DTU (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S eller DTU-W100) og finder selv antal paneler, fasetype og kryptering. Hybridvekselrettere med batteri understøttes eksperimentelt.
+Se, hvor meget strøm dine Hoymiles-mikroinvertere producerer, direkte via dit eget lokale netværk. Homey taler direkte med din Hoymiles-DTU, så du skal ikke forbinde en cloudkonto, og dine data bliver hjemme.
 
-Du ser aktuel effekt, daglig og total energi, AC-værdier, vekselretterens temperatur og effekten for hvert panel. Total energi går til Homey Energy som solproduktion og falder aldrig på grund af en forkert aflæsning, og Flows kan reagere, når produktionen starter eller stopper, eller når et panel holder op med at producere. Ikke tilknyttet Hoymiles.
+Følg produktionen i Homey Energy, opdag et panel, der halter bagefter, og lad hjemmet bruge solen: start et apparat, når produktionen begynder, eller få en besked, når et panel stopper. Ikke tilknyttet Hoymiles.

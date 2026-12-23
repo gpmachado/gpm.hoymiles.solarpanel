@@ -1,3 +1,3 @@
-Monitor your Hoymiles microinverters directly on your local network, without a cloud account. The app talks to the Hoymiles DTU (DTU-WLite, DTU-Lite-S, DTU-Pro, DTU-Pro-S or DTU-W100) and detects the number of panels, the phase type and encryption by itself. Hybrid inverters with a battery are supported experimentally.
+See how much power your Hoymiles microinverters are producing, straight from your own local network. Homey talks directly to your Hoymiles DTU, so there is no cloud account to connect and your data stays at home.
 
-You see the current power, daily and lifetime energy, AC values, the inverter temperature and the power of every panel. Lifetime Energy feeds Homey Energy as solar production and never drops on a bad reading, and Flows can react when production starts or stops or when a panel stops producing. Not affiliated with Hoymiles.
+Follow your production in Homey Energy, spot a panel that is falling behind, and let your home use the sun: start an appliance when production begins or get a message when a panel stops. Not affiliated with Hoymiles.
