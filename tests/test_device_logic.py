@@ -53,6 +53,7 @@ for pkg in ("app", "app.drivers", "app.drivers.hoymiles", "app.lib"):
 load("app.lib.fault_codes", "lib/fault_codes.py")
 load("app.lib.debug", "lib/debug.py")
 load("app.lib.local_time", "lib/local_time.py")
+load("app.lib.solar_summary", "lib/solar_summary.py")
 load("app.app", "app.py")
 drv = load("app.drivers.hoymiles.driver", "drivers/hoymiles/driver.py")
 dev = load("app.drivers.hoymiles.device", "drivers/hoymiles/device.py")
@@ -1039,38 +1040,67 @@ asyncio.run(e._refresh_info())
 assert "is_encrypted" not in e.saved and e.builds == 0, e.saved
 print("encryption setting restore checks OK")
 
-# ── Solar Summary widget: totals of all DTUs ─────────────────────────────────
+# ── Solar Summary widget ─────────────────────────────────────────────────────
+
+MonthEnergy = sys.modules["app.lib.solar_summary"].MonthEnergy
+solar_totals = sys.modules["app.lib.solar_summary"].solar_totals
 
 
-class SumDev:
-    def __init__(self, available=True, **caps):
-        self.available = available
-        self.caps = {k.replace("__", "."): v for k, v in caps.items()}
+def _check_month_energy():
+    m = MonthEnergy()
+    assert not m.update("2026-12-24", None, 3) and m.value(None) is None   # no reading yet
+    assert m.update("2026-12-24", 1000, 4) and m.value(1000) == 4          # first run: today counts
+    assert not m.update("2026-12-31", 1050, 1) and m.value(1050) == 54
+    assert m.update("2027-01-01", 1050, 0) and m.value(1050) == 0          # new month
+    assert m.previous is None                                              # December was partial
+    m = MonthEnergy(m.as_dict())                                           # app restart
+    assert not m.update("2027-01-31", 1300, 2) and m.value(1300) == 250
+    assert m.update("2027-02-01", 1300, 0) and m.previous == 250           # January was complete
+    assert not m.update(None, 1310, 0) and m.value(1310) == 10             # no date: keep counting
+    for _ in range(4):                                                     # bad low readings
+        assert not m.update("2027-02-02", 5, 0) and m.value(5) == 0
+    assert not m.update("2027-02-02", 1320, 0) and m.value(1320) == 20
+    for _ in range(5):                                                     # real reset
+        m.update("2027-02-03", 5, 0)
+    assert m.value(8) == 3
+    assert m.update("2027-03-01", 40, 0) and m.previous is None            # February was not complete
+    assert m.update("2027-05-01", 90, 0) and m.previous is None            # a month was missed
+    m = MonthEnergy({"month": "2027-12", "start": 10})
+    assert m.update("2028-01-01", 60, 0) and m.previous == 50              # change of year
 
-    def get_available(self):
-        return self.available
 
-    def has_capability(self, cap):
-        return cap in self.caps
+def _check_solar_totals():
+    class Dev:
+        def __init__(self, id, power, today, life, month, available=True):
+            self.id, self.month, self.available = id, month, available
+            self.caps = {"measure_power": power, "meter_power.today": today, "meter_power": life}
 
-    def get_capability_value(self, cap):
-        return self.caps[cap]
+        def get_id(self):
+            return self.id
+
+        def get_available(self):
+            return self.available
+
+        def has_capability(self, cap):
+            return cap in self.caps
+
+        def get_capability_value(self, cap):
+            return self.caps[cap]
+
+        def month_energy(self):
+            return self.month
+
+    a = Dev("a", 1295, 1.75, 6785.5, (100, None))
+    b = Dev("b", 1296, 1.5, 7206.25, (50, 200))
+    off = Dev("off", 900, 1.5, 100, (None, None), available=False)
+    assert solar_totals([]) is None and solar_totals([a], "gone") is None
+    assert solar_totals([a, b]) == {"power": 2591, "today": 3.25, "month": 150, "last_month": 200, "total": 13991.75}
+    assert solar_totals([a, b], "b")["power"] == 1296                      # only the chosen one
+    assert solar_totals([a, b, off], "a,off") == {
+        "power": 1295, "today": 3.25, "month": 100, "last_month": None, "total": 6885.5}  # stale power left out
+    assert solar_totals([off])["power"] is None
 
 
-def summary(*devices):
-    app = sys.modules["app.app"].HoymilesApp()
-    driver = types.SimpleNamespace(get_devices=lambda: list(devices))
-    app.homey = types.SimpleNamespace(drivers=types.SimpleNamespace(get_driver=lambda _id: driver))
-    return app.get_solar_summary()
-
-
-one = SumDev(measure_power=1295, meter_power__today=1.75, meter_power=6785.5)
-two = SumDev(measure_power=1296, meter_power__today=1.5, meter_power=7206.25)
-off = SumDev(available=False, measure_power=900, meter_power__today=1.5, meter_power=7206.25)
-new = SumDev(measure_power=None, meter_power=None)
-assert summary() is None
-assert summary(one, two) == {"power": 2591, "today": 3.25, "total": 13991.75}, summary(one, two)
-assert summary(one, off)["power"] == 1295 and summary(one, off)["today"] == 3.25  # stale power left out
-assert summary(off)["power"] is None
-assert summary(new) == {"power": None, "today": None, "total": None}
+_check_month_energy()
+_check_solar_totals()
 print("solar summary checks OK")

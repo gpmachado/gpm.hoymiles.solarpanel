@@ -38,6 +38,8 @@
     "solar_summary": {
       "now": "Now",
       "today": "Today",
+      "month": "This month",
+      "last_month": "Last month",
       "total": "Total",
       "no_device": "No device added yet"
     }

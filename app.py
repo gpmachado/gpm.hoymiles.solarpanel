@@ -9,6 +9,7 @@ from homey.app import App
 
 from app.lib import debug
 from app.lib.fault_codes import known_fault_names
+from app.lib.solar_summary import solar_totals
 
 # ── Debug verbosity ───────────────────────────────────────────────────────────
 # True  → every DEBUG line from this app (app.*) and from the hoymiles_wifi
@@ -50,27 +51,9 @@ class HoymilesApp(App):
     async def on_uninit(self) -> None:
         self.log("App stopped")
 
-    def get_solar_summary(self) -> dict[str, float | None] | None:
-        """Totals of all paired DTUs for the Solar Summary widget; None without devices.
-
-        Only reads the devices' last values: no DTU request, no new capability,
-        so Homey Energy is not affected.
-        """
-        devices = self.homey.drivers.get_driver("hoymiles").get_devices()
-        if not devices:
-            return None
-
-        def total(capability: str, sources: list) -> float | None:
-            values = [d.get_capability_value(capability) for d in sources if d.has_capability(capability)]
-            values = [v for v in values if v is not None]
-            return sum(values) if values else None
-
-        # An unreachable DTU keeps its last power reading, which is no longer true.
-        return {
-            "power": total("measure_power", [d for d in devices if d.get_available()]),
-            "today": total("meter_power.today", devices),
-            "total": total("meter_power", devices),
-        }
+    def get_solar_summary(self, device_ids: str = "") -> dict[str, float | None] | None:
+        """Data for the Solar Summary widget — see lib/solar_summary.py."""
+        return solar_totals(self.homey.drivers.get_driver("hoymiles").get_devices(), device_ids)
 
     def _register_flow_conditions(self) -> None:
         """Register run listeners for condition flow cards."""

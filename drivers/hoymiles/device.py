@@ -17,6 +17,7 @@ from app.drivers.hoymiles.driver import (
 from app.lib import debug
 from app.lib.fault_codes import describe_warning_count as _describe_warnings
 from app.lib.local_time import local_date, real_tz_name, resolve_tz
+from app.lib.solar_summary import MonthEnergy
 from homey.device import Device
 from hoymiles_wifi.dtu import DTU
 
@@ -93,6 +94,7 @@ class HoymilesDevice(Device):
     _w100_proto: str | None = None    # 10D3 realtime command that returned panels: "a311" / "a303"
     _daily_local_date: str | None = None  # Homey-local ISO date Daily Energy belongs to (midnight reset)
     _daily_stale: bool = False        # after a midnight reset: DTU still reports yesterday's daily
+    _month: MonthEnergy | None = None  # energy of the current month (Solar Summary widget)
     _tz_missing_logged: bool = False
     _tz_source: str | None = None     # how the local date was last worked out (logged on change)
     _last_heartbeat_at: float = float("-inf")  # monotonic time of the last routine log line (-inf: first one always logs, even right after boot)
@@ -143,6 +145,7 @@ class HoymilesDevice(Device):
             # Reset check first: after a restart past midnight, this first
             # poll must not write yesterday's daily value back.
             await self._maybe_reset_daily()
+            await self._update_month()
             await self._poll()
         except Exception as e:
             self.log(f"Initial poll failed (will retry via poll loop): {type(e).__name__}: {e}")
@@ -637,6 +640,7 @@ class HoymilesDevice(Device):
             # Before the backoff check: night backoff would delay it by up to 30 min.
             try:
                 await self._maybe_reset_daily()
+                await self._update_month()
             except Exception as e:
                 self.log(f"Daily reset check error: {type(e).__name__}: {e}")
             remaining = self._backoff_until - time.monotonic()
@@ -730,6 +734,23 @@ class HoymilesDevice(Device):
             await self.set_store_value("dailyStale", self._daily_stale)
         except Exception as e:
             _LOGGER.warning(f"Store daily reset state failed: {e}")
+
+    async def _update_month(self) -> None:
+        """Keep the lifetime at the start of the month, for the Solar Summary widget."""
+        if self._month is None:
+            self._month = MonthEnergy((self.get_store() or {}).get("energyMonth"))
+
+        def value(cap: str):
+            return self.get_capability_value(cap) if self.has_capability(cap) else None
+
+        if self._month.update(await self._local_date(), value("meter_power"), value("meter_power.today")):
+            await self.set_store_value("energyMonth", self._month.as_dict())
+
+    def month_energy(self) -> tuple[float | None, float | None]:
+        """kWh produced this month (in the first month: since the first run) and last month."""
+        if self._month is None or not self.has_capability("meter_power"):
+            return None, None
+        return self._month.value(self.get_capability_value("meter_power")), self._month.previous
 
     async def _update_lifetime(self, total_wh: float, power_w: float) -> None:
         """Write meter_power (lifetime, Homey Energy's generation meter). Any

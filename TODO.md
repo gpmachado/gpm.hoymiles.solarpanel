@@ -24,7 +24,8 @@
 ## Decisions (don't redo)
 
 - **Solar Summary widget (2026-12-24)** — replaces "No widget (2026-10-12)": it adds up all paired DTUs (power,
-  today, lifetime), which no device tile shows. It only reads the devices' last values: no new device or
+  today, this/last month, lifetime), which no device tile shows. Month = lifetime minus its value on the 1st
+  (device store); an app cannot read Insights without homey:manager:api. It only reads the devices' last values: no new device or
   capability, so Homey Energy keeps counting each DTU once.
 - **Read-only by design** — no power limit / curtailment. Users who need to change inverter settings use the
   official S-Miles app.
