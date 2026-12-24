@@ -103,5 +103,17 @@
   },
   "1.1.33": {
     "en": "Fixed Daily Energy and the panel tiles jumping around on DTUs with many panels: some DTUs return a few panels with empty values in a poll, mostly in low light. Those panels now keep their last values for that poll, and Lifetime Energy keeps updating instead of being skipped. New Flow trigger 'A panel stopped producing', with the panel number: fires when one panel stays below 5 W for 30 minutes while the other panels on the DTU produce."
+  },
+  "1.1.40": {
+    "en": "Shorter App Store description, translated into all languages.",
+    "da": "Kortere beskrivelse i App Store, oversat til alle sprog.",
+    "de": "Kürzere Beschreibung im App Store, in alle Sprachen übersetzt.",
+    "es": "Descripción más corta en la App Store, traducida a todos los idiomas.",
+    "fr": "Description plus courte dans l'App Store, traduite dans toutes les langues.",
+    "it": "Descrizione più breve nell'App Store, tradotta in tutte le lingue.",
+    "nl": "Kortere beschrijving in de App Store, vertaald in alle talen.",
+    "no": "Kortere beskrivelse i App Store, oversatt til alle språk.",
+    "pl": "Krótszy opis w App Store, przetłumaczony na wszystkie języki.",
+    "sv": "Kortare beskrivning i App Store, översatt till alla språk."
   }
 }
