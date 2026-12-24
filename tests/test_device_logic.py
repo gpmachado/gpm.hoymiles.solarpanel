@@ -1038,3 +1038,39 @@ e = EncDev(False, 0)                   # plain DTU that sends an enc_rand: stays
 asyncio.run(e._refresh_info())
 assert "is_encrypted" not in e.saved and e.builds == 0, e.saved
 print("encryption setting restore checks OK")
+
+# ── Solar Summary widget: totals of all DTUs ─────────────────────────────────
+
+
+class SumDev:
+    def __init__(self, available=True, **caps):
+        self.available = available
+        self.caps = {k.replace("__", "."): v for k, v in caps.items()}
+
+    def get_available(self):
+        return self.available
+
+    def has_capability(self, cap):
+        return cap in self.caps
+
+    def get_capability_value(self, cap):
+        return self.caps[cap]
+
+
+def summary(*devices):
+    app = sys.modules["app.app"].HoymilesApp()
+    driver = types.SimpleNamespace(get_devices=lambda: list(devices))
+    app.homey = types.SimpleNamespace(drivers=types.SimpleNamespace(get_driver=lambda _id: driver))
+    return app.get_solar_summary()
+
+
+one = SumDev(measure_power=1295, meter_power__today=1.75, meter_power=6785.5)
+two = SumDev(measure_power=1296, meter_power__today=1.5, meter_power=7206.25)
+off = SumDev(available=False, measure_power=900, meter_power__today=1.5, meter_power=7206.25)
+new = SumDev(measure_power=None, meter_power=None)
+assert summary() is None
+assert summary(one, two) == {"power": 2591, "today": 3.25, "total": 13991.75}, summary(one, two)
+assert summary(one, off)["power"] == 1295 and summary(one, off)["today"] == 3.25  # stale power left out
+assert summary(off)["power"] is None
+assert summary(new) == {"power": None, "today": None, "total": None}
+print("solar summary checks OK")

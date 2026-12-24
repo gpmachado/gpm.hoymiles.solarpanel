@@ -33,5 +33,13 @@
     "encrypted": "krypterad",
     "save_button": "Spara",
     "saving": "Sparar…"
+  },
+  "widget": {
+    "solar_summary": {
+      "now": "Nu",
+      "today": "Idag",
+      "total": "Totalt",
+      "no_device": "Ingen enhet har lagts till än"
+    }
   }
 }

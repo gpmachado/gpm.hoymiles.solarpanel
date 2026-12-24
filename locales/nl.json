@@ -33,5 +33,13 @@
     "encrypted": "versleuteld",
     "save_button": "Opslaan",
     "saving": "Opslaan…"
+  },
+  "widget": {
+    "solar_summary": {
+      "now": "Nu",
+      "today": "Vandaag",
+      "total": "Totaal",
+      "no_device": "Nog geen apparaat toegevoegd"
+    }
   }
 }

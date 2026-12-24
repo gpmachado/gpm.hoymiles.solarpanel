@@ -19,13 +19,13 @@
 
 - **Preferir a soma dos painéis ao `dtu_daily_energy`** no Daily Energy quando todos os painéis
   reportarem — a fonte do DTU pode vir parcial mesmo num poll completo (visto no gráfico dele).
-- **Widget de dashboard com gráfico por painel** — reavalia a decisão "No widget", que era sobre um
-  resumo repetindo o tile, não sobre um gráfico.
+- **Widget de dashboard com gráfico por painel** — além do Solar Summary, que mostra só os totais.
 
 ## Decisions (don't redo)
 
-- **No widget (2026-10-12)** — standard DTUs only have solar data, so a summary widget would repeat the
-  device tile. The Deye "Energy Summary" widget was considered and left out.
+- **Solar Summary widget (2026-12-24)** — replaces "No widget (2026-10-12)": it adds up all paired DTUs (power,
+  today, lifetime), which no device tile shows. It only reads the devices' last values: no new device or
+  capability, so Homey Energy keeps counting each DTU once.
 - **Read-only by design** — no power limit / curtailment. Users who need to change inverter settings use the
   official S-Miles app.
 - **"Lifetime Energy" title kept as-is (2026-08-24)** — SolarEdge's official HA wording; naming varies by

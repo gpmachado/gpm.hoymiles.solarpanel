@@ -33,5 +33,13 @@
     "encrypted": "krypteret",
     "save_button": "Gem",
     "saving": "Gemmer…"
+  },
+  "widget": {
+    "solar_summary": {
+      "now": "Nu",
+      "today": "I dag",
+      "total": "I alt",
+      "no_device": "Ingen enhed tilføjet endnu"
+    }
   }
 }

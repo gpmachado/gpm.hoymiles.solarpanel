@@ -115,5 +115,17 @@
     "no": "Kortere beskrivelse i App Store, oversatt til alle språk.",
     "pl": "Krótszy opis w App Store, przetłumaczony na wszystkie języki.",
     "sv": "Kortare beskrivning i App Store, översatt till alla språk."
+  },
+  "1.2.0": {
+    "en": "New dashboard widget, Solar Summary: solar power now, energy today and lifetime energy. With more than one DTU, it shows the totals of all of them.",
+    "da": "Ny dashboard-widget, Soloversigt: soleffekt lige nu, energi i dag og samlet energi. Med mere end én DTU viser den summen af dem alle.",
+    "de": "Neues Dashboard-Widget Solarübersicht: aktuelle Solarleistung, Energie heute und Gesamtenergie. Bei mehreren DTUs zeigt es die Summe aller DTUs.",
+    "es": "Nuevo widget para el panel, Resumen solar: potencia solar actual, energía de hoy y energía total. Con más de un DTU, muestra la suma de todos.",
+    "fr": "Nouveau widget de tableau de bord, Résumé solaire : puissance solaire actuelle, énergie du jour et énergie totale. Avec plusieurs DTU, il affiche le total de tous.",
+    "it": "Nuovo widget per la dashboard, Riepilogo solare: potenza solare attuale, energia di oggi ed energia totale. Con più DTU mostra la somma di tutti.",
+    "nl": "Nieuwe dashboardwidget Zonne-overzicht: zonnevermogen nu, energie vandaag en totale energie. Met meer dan één DTU toont hij het totaal van allemaal.",
+    "no": "Ny dashbordwidget, Soloversikt: soleffekt nå, energi i dag og total energi. Med mer enn én DTU viser den summen av alle.",
+    "pl": "Nowy widżet pulpitu Podsumowanie solarne: bieżąca moc, energia dzisiaj i energia łączna. Przy kilku DTU pokazuje sumę ze wszystkich.",
+    "sv": "Ny dashboardwidget, Solöversikt: soleffekt just nu, energi idag och total energi. Med fler än en DTU visar den summan av alla."
   }
 }

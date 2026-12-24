@@ -33,5 +33,13 @@
     "encrypted": "crittografato",
     "save_button": "Salva",
     "saving": "Salvataggio…"
+  },
+  "widget": {
+    "solar_summary": {
+      "now": "Ora",
+      "today": "Oggi",
+      "total": "Totale",
+      "no_device": "Nessun dispositivo aggiunto"
+    }
   }
 }

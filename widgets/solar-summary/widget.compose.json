@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "Solar Summary",
+    "nl": "Zonne-overzicht",
+    "de": "Solarübersicht",
+    "fr": "Résumé solaire",
+    "it": "Riepilogo solare",
+    "es": "Resumen solar",
+    "da": "Soloversigt",
+    "sv": "Solöversikt",
+    "no": "Soloversikt",
+    "pl": "Podsumowanie solarne"
+  },
+  "height": 100,
+  "api": {
+    "getSummary": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}
