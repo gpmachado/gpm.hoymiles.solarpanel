@@ -333,16 +333,16 @@
       "id": "nominal_power",
       "type": "number",
       "label": {
-        "en": "Nominal power (W)",
-        "nl": "Nominaal vermogen (W)",
-        "de": "Nennleistung (W)",
-        "fr": "Puissance nominale (W)",
-        "it": "Potenza nominale (W)",
-        "sv": "Nominell effekt (W)",
-        "no": "Nominell effekt (W)",
-        "es": "Potencia nominal (W)",
-        "da": "Nominel effekt (W)",
-        "pl": "Moc znamionowa (W)"
+        "en": "Nominal power",
+        "nl": "Nominaal vermogen",
+        "de": "Nennleistung",
+        "fr": "Puissance nominale",
+        "it": "Potenza nominale",
+        "sv": "Nominell effekt",
+        "no": "Nominell effekt",
+        "es": "Potencia nominal",
+        "da": "Nominel effekt",
+        "pl": "Moc znamionowa"
       },
       "hint": {
         "en": "Total inverter AC rating, e.g. 1600 for one HMS-1600. When set, adds a Power Ratio (%) tile: current power ÷ nominal power — e.g. for Flows like \"production below 10%\". 0 = off. Takes effect immediately, no re-pairing needed.",
