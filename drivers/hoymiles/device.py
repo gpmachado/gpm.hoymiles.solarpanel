@@ -17,6 +17,7 @@ from app.drivers.hoymiles.driver import (
 from app.lib import debug
 from app.lib.fault_codes import describe_warning_count as _describe_warnings
 from app.lib.local_time import local_date, real_tz_name, resolve_tz
+from app.lib.models import dtu_model, inverter_model
 from app.lib.solar_summary import MonthEnergy
 from homey.device import Device
 from hoymiles_wifi.dtu import DTU
@@ -104,6 +105,7 @@ class HoymilesDevice(Device):
     _panel_lower_seen: dict | None = None  # (serial, port) -> [first lower non-zero Lifetime, polls seen]
     _panel_held_logged_at: float = float("-inf")
     _panel_key_index: dict | None = None  # row position -> (serial, port) last seen there
+    _inverter_models: dict | None = None  # inverter serial -> model name, all seen since app start
     _panel_rows_max: int = 0          # most rows one poll has listed (fill in missing panels only below it)
     _drop_logged_at: float = float("-inf")  # last "implausible drop" line (throttled)
     _panel_idle_since: dict | None = None  # panel number -> monotonic time it went idle among producing peers
@@ -567,6 +569,7 @@ class HoymilesDevice(Device):
         # Hybrids ignore these DTU requests: each would only wait for its timeout.
         if not self._dtu or bool(self.get_setting("is_hybrid")):
             return
+        await self._show_models()
         try:
             app_info = await self._dtu.async_app_information_data()
             if app_info:
@@ -606,6 +609,27 @@ class HoymilesDevice(Device):
                 })
         except Exception as e:
             self.log(f"_refresh_info error: {e}")
+
+    async def _show_models(self, pv_list=()) -> None:
+        """Keep the DTU/inverter model settings (information only) up to date.
+        Inverters are collected over polls: one poll can miss some of them."""
+        try:
+            if self._inverter_models is None:
+                self._inverter_models = {}
+            for pv in pv_list:
+                sn = int(pv.serial_number or 0)
+                if sn and sn not in self._inverter_models:
+                    self._inverter_models[sn] = inverter_model(sn)
+            dtu_sn = str(self.get_setting("dtu_sn") or "")
+            models = {
+                "dtu_model": dtu_model(dtu_sn) if dtu_sn else "",
+                "inverter_model": ", ".join(sorted(set(self._inverter_models.values()))),
+            }
+            changed = {k: v for k, v in models.items() if v and v != self.get_setting(k)}
+            if changed:
+                await self.set_settings(changed)
+        except Exception as e:
+            self.log(f"Model names not updated: {type(e).__name__}: {e}")
 
     # ── Polling ───────────────────────────────────────────────────────────────
 
@@ -1156,6 +1180,7 @@ class HoymilesDevice(Device):
 
         pv_list = data.pv_data or []
         self._last_pv_count = len(pv_list)
+        await self._show_models(pv_list)
         pv_totals, pv_dailies, held, dead = self._hold_panels(pv_list)
         # Some DTUs (e.g. DTU-WLite-S with HMS-1600-4T) report dtu_power and
         # dtu_daily_energy as 0 even when individual PV data is correct.

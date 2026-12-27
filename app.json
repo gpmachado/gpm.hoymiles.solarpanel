@@ -1142,6 +1142,40 @@
           "value": ""
         },
         {
+          "id": "dtu_model",
+          "type": "label",
+          "label": {
+            "en": "DTU Model",
+            "nl": "DTU-model",
+            "de": "DTU-Modell",
+            "fr": "Modèle du DTU",
+            "it": "Modello DTU",
+            "sv": "DTU-modell",
+            "no": "DTU-modell",
+            "es": "Modelo de DTU",
+            "da": "DTU-model",
+            "pl": "Model DTU"
+          },
+          "value": "—"
+        },
+        {
+          "id": "inverter_model",
+          "type": "label",
+          "label": {
+            "en": "Inverter Model",
+            "nl": "Model omvormer",
+            "de": "Wechselrichter-Modell",
+            "fr": "Modèle de l'onduleur",
+            "it": "Modello inverter",
+            "sv": "Växelriktarmodell",
+            "no": "Vekselrettermodell",
+            "es": "Modelo del inversor",
+            "da": "Invertermodel",
+            "pl": "Model falownika"
+          },
+          "value": "—"
+        },
+        {
           "id": "signal_strength",
           "type": "label",
           "label": {

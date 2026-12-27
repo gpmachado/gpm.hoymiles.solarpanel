@@ -36,6 +36,7 @@ Not supported: the HiOne / DTS-WL-G3 gateway (it doesn't offer the local protoco
 - Device availability tracking with error threshold
 - Warnings Today — how many warnings the inverter logged today (or OK). The DTU only sends this daily count, not fault codes
 - Debug logging setting for diagnostic reports (switches itself off after 60 minutes)
+- DTU and inverter model shown in the device settings (read from the serial number; some serials only tell a range, e.g. HMS-1600/1800/2000-4T)
 
 ---
 

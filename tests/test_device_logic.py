@@ -53,6 +53,7 @@ for pkg in ("app", "app.drivers", "app.drivers.hoymiles", "app.lib"):
 load("app.lib.fault_codes", "lib/fault_codes.py")
 load("app.lib.debug", "lib/debug.py")
 load("app.lib.local_time", "lib/local_time.py")
+load("app.lib.models", "lib/models.py")
 load("app.lib.solar_summary", "lib/solar_summary.py")
 load("app.app", "app.py")
 drv = load("app.drivers.hoymiles.driver", "drivers/hoymiles/driver.py")
@@ -1104,3 +1105,30 @@ def _check_solar_totals():
 _check_month_energy()
 _check_solar_totals()
 print("solar summary checks OK")
+
+
+# ── DTU / inverter model settings ───────────────────────────────────────────
+from app.lib.models import dtu_model, inverter_model  # noqa: E402
+
+assert dtu_model("10F7A0123456") == "DTU-PRO"
+assert dtu_model("1412A0123456") == "Built-in DTU"
+assert dtu_model("9999A0123456") == "Unknown (9999)"      # never the whole serial
+assert inverter_model(0x1164A0123456) == "HMS-1600/1800/2000-4T"
+assert inverter_model(0x9999A0123456) == "Unknown (9999)"
+assert inverter_model(1) == "Unknown"
+
+
+def rows(*serials):
+    return [types.SimpleNamespace(serial_number=sn) for sn in serials]
+
+
+md = EncDev(False, 0)
+md.s["dtu_sn"] = "10F7A0123456"
+asyncio.run(md._show_models())                            # start-up: no panels read yet
+assert md.saved == {"dtu_model": "DTU-PRO"}, md.saved
+asyncio.run(md._show_models(rows(0x1164A0000001, 0x1164A0000001, 0x1144A0000002, 0)))
+assert md.saved["inverter_model"] == "HMS-1000-2T, HMS-1600/1800/2000-4T", md.saved
+md.saved.clear()
+asyncio.run(md._show_models(rows(0x1164A0000001)))        # a poll missing one: nothing rewritten
+assert md.saved == {}, md.saved
+print("model settings checks OK")
