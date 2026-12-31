@@ -21,16 +21,16 @@
     "pl": "Hoymiles Wi-Fi Panel Słoneczny"
   },
   "description": {
-    "en": "Local monitoring for Hoymiles DTU - WLite, Pro and Pro-S. No Cloud required.",
-    "nl": "Lokale monitoring voor Hoymiles DTU - WLite, Pro en Pro-S. Geen cloud vereist.",
-    "de": "Lokales Monitoring für Hoymiles DTU - WLite, Pro und Pro-S. Keine Cloud erforderlich.",
-    "fr": "Surveillance locale pour Hoymiles DTU - WLite, Pro et Pro-S. Aucun cloud requis.",
-    "it": "Monitoraggio locale per Hoymiles DTU - WLite, Pro e Pro-S. Nessun cloud necessario.",
-    "sv": "Lokal övervakning för Hoymiles DTU - WLite, Pro och Pro-S. Inget moln krävs.",
-    "no": "Lokal overvåking for Hoymiles DTU - WLite, Pro og Pro-S. Ingen sky nødvendig.",
-    "es": "Monitorización local para Hoymiles DTU - WLite, Pro y Pro-S. No se requiere nube.",
-    "da": "Lokal overvågning til Hoymiles DTU - WLite, Pro og Pro-S. Ingen cloud krævet.",
-    "pl": "Lokalne monitorowanie dla Hoymiles DTU - WLite, Pro i Pro-S. Nie wymaga chmury."
+    "en": "Your solar power at a glance, without a cloud in sight",
+    "nl": "Je zonne-energie in één oogopslag, helemaal zonder cloud",
+    "de": "Deine Solarenergie auf einen Blick, ganz ohne Cloud",
+    "fr": "Votre énergie solaire en un coup d'œil, sans aucun cloud",
+    "it": "La tua energia solare a colpo d'occhio, senza nessun cloud",
+    "sv": "Din solenergi i en överblick, helt utan moln",
+    "no": "Solenergien din med ett blikk, helt uten sky",
+    "es": "Tu energía solar de un vistazo, sin ninguna nube",
+    "da": "Din solenergi med et enkelt blik, helt uden sky",
+    "pl": "Twoja energia słoneczna na pierwszy rzut oka, bez żadnej chmury"
   },
   "category": [
     "energy"
